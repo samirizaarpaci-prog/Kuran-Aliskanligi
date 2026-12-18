@@ -335,6 +335,20 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** "Alarmlar ve hatırlatıcılar" izni (Android 12 ve sonrası): hatırlatma tam vaktinde gelsin. */
+    private void kesinAyariniAc() {
+        if (Build.VERSION.SDK_INT < 31) return;
+        try {
+            startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName())));
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+            } catch (Exception e2) {
+                // ayar ekranı açılamadı
+            }
+        }
+    }
+
     // ───────────── Sayfanın dosyaları ─────────────
 
     /** https://appassets.androidplatform.net/yol isteğini telefonun içindeki assets/yol dosyasıyla karşılar. */
@@ -416,6 +430,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void bildirimAyarlari() {
             runOnUiThread(MainActivity.this::bildirimAyarlariniAc);
+        }
+
+        /** Hatırlatma tam vaktinde mi gelir ("Alarmlar ve hatırlatıcılar" izni). */
+        @JavascriptInterface
+        public boolean kesinHatirlatma() {
+            return Hatirlatici.kesinVar(getApplicationContext());
+        }
+
+        @JavascriptInterface
+        public void kesinHatirlatmaAyari() {
+            runOnUiThread(MainActivity.this::kesinAyariniAc);
         }
 
         /** 5 saniye sonra deneme bildirimi. */

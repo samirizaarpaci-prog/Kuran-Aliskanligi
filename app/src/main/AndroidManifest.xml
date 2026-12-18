@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Telefon yeniden açılınca hatırlatmayı yeniden kurmak için. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Hatırlatmanın kullanıcının seçtiği saatte, gecikmeden gelmesi için ("Alarmlar ve hatırlatıcılar").
+         İzin yoksa hatırlatma yine gelir, ama telefon onu bir saate kadar geciktirebilir. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:allowBackup="true"
@@ -29,8 +32,8 @@
             </intent-filter>
         </activity>
 
-        <!-- Hatırlatma vakti gelince bildirimi gösterir; telefon açılınca, uygulama güncellenince
-             ve saat ya da saat dilimi değişince hatırlatmayı yeniden kurar. -->
+        <!-- Hatırlatma vakti gelince bildirimi gösterir; telefon açılınca, uygulama güncellenince,
+             saat ya da saat dilimi değişince ve tam vakit izni verilince hatırlatmayı yeniden kurar. -->
         <receiver
             android:name=".HatirlatmaAlici"
             android:exported="false">
@@ -39,6 +42,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
         </receiver>
     </application>

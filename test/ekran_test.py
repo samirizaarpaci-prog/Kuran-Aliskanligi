@@ -25,6 +25,7 @@ SAHTE_KOPRU = """
 window.__kopru = [];
 window.__izin = sessionStorage.getItem('izin') || 'kapali';  // yeniden yüklemede izin hatırlanır
 window.__sistemGece = false;
+window.__kesin = true;
 window.KuranAndroid = {
   hatirlatma(j) { window.__kopru.push(['hatirlatma', JSON.parse(j)]); },
   sonrakiHatirlatma() { return ''; },
@@ -32,6 +33,8 @@ window.KuranAndroid = {
   bildirimIzniIste() { window.__kopru.push(['bildirimIzniIste']); setTimeout(() => { window.__izin = 'acik'; sessionStorage.setItem('izin', 'acik'); window.kuranIzin(true); }, 30); },
   bildirimAyarlari() { window.__kopru.push(['bildirimAyarlari']); },
   hatirlatmayiDene() { window.__kopru.push(['hatirlatmayiDene']); },
+  kesinHatirlatma() { return window.__kesin; },
+  kesinHatirlatmaAyari() { window.__kopru.push(['kesinHatirlatmaAyari']); window.__kesin = true; },
   tema(t) { window.__kopru.push(['tema', t]); },
   sistemGece() { return window.__sistemGece; },
   surum() { return '1.0.0'; },
@@ -275,6 +278,17 @@ def main():
         assert h['acik'] and h['saat'] == '21:30', h
         sayfa.click('[data-eylem="hatirlatma-dene"]')
         assert kopru('hatirlatmayiDene')
+        # "Alarmlar ve hatırlatıcılar" izni kapalıysa uyarı ve ayar düğmesi
+        assert sayfa.locator('#kesin-sira').count() == 0
+        sayfa.evaluate('window.__kesin = false')
+        sayfa.click('.menu [data-sekme="bugun"]')
+        assert '· gecikebilir' in metin('#sayfa-bugun')
+        sayfa.click('.menu [data-sekme="ayarlar"]')
+        assert 'bir saate kadar geciktirebilir' in metin('#kesin-sira')
+        sayfa.click('[data-eylem="kesin-ayar"]')
+        assert kopru('kesinHatirlatmaAyari')
+        sayfa.evaluate('window.kuranOnPlan()')
+        assert sayfa.locator('#kesin-sira').count() == 0, 'izin verilince uyarı kalkar'
         sayfa.click('[data-eylem="tema"][data-tema="gece"]')
         assert sayfa.evaluate('document.body.dataset.tema') == 'gece'
         assert kopru('tema')[-1][1] == 'gece'

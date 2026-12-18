@@ -563,7 +563,8 @@ function hatirlatmaSeridi() {
       '<small>Bildirim izni kapalı. Hatırlatma için izin ver.</small></span><button class="kucuk-btn" type="button" data-eylem="izin-iste">İzin ver</button></div>';
   }
   const s = sonrakiHatirlatma();
-  const alt = s ? 'Sıradaki: ' + U.gunAdi(s.gun, bugun()) + ' ' + s.saat : 'Her gün ' + durum.hatirlat.saat;
+  const alt = (s ? 'Sıradaki: ' + U.gunAdi(s.gun, bugun()) + ' ' + s.saat : 'Her gün ' + durum.hatirlat.saat) +
+    (kopru('kesinHatirlatma') === false ? ' · gecikebilir' : '');
   return '<div class="serit"><span class="ikon">' + IKON.zil + '</span><span class="metin"><b>Hatırlatma her gün ' + esc(durum.hatirlat.saat) + '</b>' +
     '<small>' + esc(alt) + '</small></span><button class="kucuk-btn hafif" type="button" data-eylem="sekme" data-sekme="ayarlar">Ayarla</button></div>';
 }
@@ -685,6 +686,10 @@ function ayarlarCiz() {
   if (izin === 'kapali' || izin === 'acik') {
     izinSira = '<div class="ayar-sira"><span class="metin"><b>Bildirim izni</b><small>' + (izin === 'acik' ? 'Açık. Hatırlatma gelir.' : 'Kapalı. Hatırlatma gelmez.') + '</small></span>' +
       (izin === 'acik' ? '<span class="rozet-acik">Açık</span>' : '<button class="kucuk-btn" type="button" data-eylem="izin-iste">İzin ver</button>') + '</div>';
+  }
+  if (acik && kopru('kesinHatirlatma') === false) {
+    izinSira += '<div class="ayar-sira" id="kesin-sira"><span class="metin"><b>Tam vaktinde gelsin</b><small>“Alarmlar ve hatırlatıcılar” izni kapalı; telefon hatırlatmayı bir saate kadar geciktirebilir.</small></span>' +
+      '<button class="kucuk-btn" type="button" data-eylem="kesin-ayar">Aç</button></div>';
   }
   let html =
     '<section class="bolum" style="margin-top:4px"><div class="bolum-bas"><h2>Hatırlatma</h2></div><div class="ayar-kutu">' +
@@ -1063,6 +1068,7 @@ document.addEventListener('click', e => {
       tost('Hatırlatma açıldı: her gün ' + durum.hatirlat.saat + '.');
       break;
     case 'izin-iste': kopru('bildirimIzniIste'); break;
+    case 'kesin-ayar': kopru('kesinHatirlatmaAyari'); break;
     case 'hatirlatma-dene':
       if (!A) { tost('Deneme bildirimi yalnızca telefonda gelir.'); break; }
       if (kopru('bildirimIzni') === 'kapali') { tost('Önce bildirim izni ver.'); kopru('bildirimIzniIste'); break; }

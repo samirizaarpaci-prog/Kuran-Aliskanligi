@@ -108,13 +108,29 @@ final class Hatirlatici {
             t = gun.atTime(saat).atZone(bolge);
         }
         PendingIntent pi = niyet(c, gun.format(GUN), PendingIntent.FLAG_UPDATE_CURRENT);
+        long ms = t.toInstant().toEpochMilli();
         try {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.toInstant().toEpochMilli(), pi);
+            if (kesinVar(c)) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, ms, pi);
+            } else {
+                // İzin yoksa telefon hatırlatmayı bir saate kadar geciktirebilir.
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, ms, pi);
+            }
+            e.putString("sonraki", gun.format(GUN) + " " + saatYaz(saat));
+        } catch (SecurityException ex) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, ms, pi);
             e.putString("sonraki", gun.format(GUN) + " " + saatYaz(saat));
         } catch (RuntimeException ex) {
             Log.w(ETIKET, "Hatırlatma kurulamadı", ex);
         }
         e.apply();
+    }
+
+    /** Hatırlatma tam vaktinde kurulabilir mi? ("Alarmlar ve hatırlatıcılar" izni; Android 12 öncesinde hep evet.) */
+    static boolean kesinVar(Context c) {
+        if (Build.VERSION.SDK_INT < 31) return true;
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        return am != null && am.canScheduleExactAlarms();
     }
 
     /** Hatırlatma vakti geldi: o günün yazısını gösterir, sıradaki günü kurar. */

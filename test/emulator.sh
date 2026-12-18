@@ -48,6 +48,15 @@ sleep 2
 adb shell dumpsys alarm | tr -d '\r' | grep -B3 -A14 "$P.HATIRLAT" > ekran/alarm.txt
 N=$(hatirlatma_alarmi)
 if [ "$N" -ge 1 ]; then yaz "Hatırlatma kuruldu: evet"; else yaz "Hatırlatma kuruldu: HAYIR"; hata=1; fi
+yaz "Tam vakit izni: $(adb shell appops get $P SCHEDULE_EXACT_ALARM 2>&1 | tr -d '\r')"
+
+# 3b) "Alarmlar ve hatırlatıcılar" izni verilince hatırlatma tam vaktinde kurulmalı
+adb shell appops set $P SCHEDULE_EXACT_ALARM allow
+ac sistem 3
+adb shell dumpsys alarm | tr -d '\r' | grep -B3 -A14 "$P.HATIRLAT" > ekran/alarm-tam.txt
+# Hatırlatma alarmının hemen altındaki satır: "type=RTC_WAKEUP origWhen=… window=0 exactAllowReason=permission"
+if grep -A1 "$P.HATIRLAT" ekran/alarm-tam.txt | grep -Eq "window=0 |exactAllowReason=permission"; then yaz "İzinle tam vaktinde kuruldu: evet"; else yaz "İzinle tam vaktinde kuruldu: HAYIR"; hata=1; fi
+resim 04b-bugun-tam-vakit
 
 # 4) Deneme bildirimi (3 saniye sonra)
 ac hatirlat 8
