@@ -1,0 +1,18 @@
+APK: out/Kuran-Aliskanligi-1.0.0-deneme.apk
+Performing Streamed Install
+Success
+Bildirim izni: android.permission.POST_NOTIFICATIONS
+Hatırlatma kuruldu: evet
+Tam vakit izni: No operations.
+Default mode: default
+İzinle tam vaktinde kuruldu: evet
+Deneme bildirimi: evet
+Hatırlatma yazısı (okunacak sayfalar): doğru
+Hatırlatma vakti bildirimi: evet
+Sıradaki gün kuruldu: evet
+Okununca bildirim kalktı: evet
+Yarının hatırlatması kurulu: evet
+Çökme: yok
+Sayfa hatası: yok
+Web hatası: yok
+Sonuç: GEÇTİ

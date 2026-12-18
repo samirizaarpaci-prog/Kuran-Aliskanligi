@@ -1,0 +1,57 @@
+      whenElapsed=+5h59m22s31ms maxWhenElapsed=+6h52m53s516ms
+      listener=android.os.BinderProxy@63ee43a
+    RTC_WAKEUP #27: Alarm{12d08eb type 0 origWhen 1797624000000 whenElapsed 25852033 com.sraatolye.kuranaliskanligi}
+      tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT
+      type=RTC_WAKEUP origWhen=2026-12-18 20:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+7h9m26s41ms app_standby=-4s88ms device_idle=-- battery_saver=-4s88ms tare=-4s88ms
+      whenElapsed=+7h9m26s41ms maxWhenElapsed=+8h9m26s41ms
+      operation=PendingIntent{9a69648: PendingIntentRecord{1681ce1 com.sraatolye.kuranaliskanligi broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC_WAKEUP #28: Alarm{9270a06 type 0 origWhen 1797631200000 whenElapsed 33052033 android}
+      tag=*walarm*:ScheduleConditionProvider.EVALUATE
+      type=RTC_WAKEUP origWhen=2026-12-18 22:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+9h9m26s41ms app_standby=-59s66ms device_idle=-- battery_saver=-- tare=-59s566ms
+      whenElapsed=+9h9m26s41ms maxWhenElapsed=+9h9m26s41ms
+      operation=PendingIntent{15148c7: PendingIntentRecord{4b2cef4 android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #29: Alarm{fe8a61d type 3 origWhen 36018968 whenElapsed 36018968 com.google.android.gms}
+      tag=*alarm*:com.google.android.location.ALARM_WAKEUP_DAILY_UPLOADER
+--
+    u0a192:
+      #1: Reason=alarm_cancelled elapsed=-4s92ms rtc=2026-12-18 12:50:29.868
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT 
+          policyWhenElapsed: requester=+7h9m26s41ms app_standby=-7s944ms device_idle=-- battery_saver=-7s944ms tare=-7s944ms
+      #2: Reason=alarm_cancelled elapsed=-8s89ms rtc=2026-12-18 12:50:25.871
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT 
+          policyWhenElapsed: requester=+7h9m26s41ms app_standby=-10s127ms device_idle=-- battery_saver=-10s127ms tare=-10s127ms
+      #3: Reason=alarm_cancelled elapsed=-10s130ms rtc=2026-12-18 12:50:23.829
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT 
+          policyWhenElapsed: requester=+7h9m26s41ms app_standby=-13s494ms device_idle=-- battery_saver=-13s494ms tare=-13s494ms
+      #4: Reason=alarm_cancelled elapsed=-13s497ms rtc=2026-12-18 12:50:20.462
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT 
+          policyWhenElapsed: requester=+7h9m26s41ms app_standby=-16s765ms device_idle=-- battery_saver=-16s765ms tare=-16s765ms
+      #5: Reason=alarm_cancelled elapsed=-16s795ms rtc=2026-12-18 12:50:17.165
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT 
+          policyWhenElapsed: requester=+7h9m26s41ms app_standby=-23s674ms device_idle=-- battery_saver=-23s674ms tare=-23s674ms
+      #6: Reason=alarm_cancelled elapsed=-23s677ms rtc=2026-12-18 12:50:10.283
+        Snapshot:
+          type=RTC_WAKEUP tag=*walarm*:com.sraatolye.kuranaliskanligi.HATIRLAT 
+          policyWhenElapsed: requester=+7h9m26s41ms app_standby=-23s695ms device_idle=-- battery_saver=-23s695ms tare=-23s695ms
+  
+  Recent problems:
+    No in-flight alarm for listener android.os.BinderProxy@5392862
+  
+  Top Alarms:
+    +5s873ms running, 2 wakeups, 2 alarms: u0a131:com.google.android.gms
+      *walarm*:com.google.android.intent.action.GCM_RECONNECT
+    +5s0ms running, 1 wakeups, 1 alarms: u0a168:com.android.systemui
+      *walarm*:ReverseChargingControl
+    +4s202ms running, 0 wakeups, 1 alarms: u0a131:com.google.android.gms
+      *alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+    +4s158ms running, 1 wakeups, 1 alarms: u0a131:com.google.android.gms
+      *walarm*:CMAlarm
