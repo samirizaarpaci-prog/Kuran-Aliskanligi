@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simgenin zemini: koyu mushaf yeşili, arkada silik yaldız sekiz köşeli yıldız. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="20" android:startY="0" android:endX="88" android:endY="108">
+                <item android:offset="0" android:color="#FF0E3B2C" />
+                <item android:offset="1" android:color="#FF1F5E45" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#00000000" android:strokeColor="#FFE3C26E" android:strokeAlpha="0.16" android:strokeWidth="1.5"
+        android:pathData="M26,26H82V82H26Z M54,14.4L93.6,54L54,93.6L14.4,54Z" />
+</vector>

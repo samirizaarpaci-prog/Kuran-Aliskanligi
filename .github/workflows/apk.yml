@@ -1,0 +1,184 @@
+# Kur'an Alışkanlığı — Android APK'sını GitHub'ın bilgisayarlarında derler, imzasını denetler, emülatörde dener,
+# sonra Releases sayfasına koyar. "main" dalına her yüklemede (ya da Actions sekmesinden "Run workflow" ile) çalışır.
+# Hata olursa kaydı Issues'a yazılır. Emülatörün ekran görüntüleri "emulator-ekran" paketinde durur.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'test/ekran_test.py', 'test/plan_test.js']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      surum: ${{ steps.ad.outputs.surum }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Plan hesabını dene
+        run: |
+          set -o pipefail
+          node test/plan_test.js 2>&1 | tee build.log
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+
+      - name: Derle
+        run: |
+          set -o pipefail
+          gradle --no-daemon --console=plain assembleRelease assembleDebug -PsurumKodu=$GITHUB_RUN_NUMBER 2>&1 | tee -a build.log
+
+      - name: APK'ları adlandır
+        id: ad
+        run: |
+          V=$(sed -n "s/^def surumAdi = '\(.*\)'.*/\1/p" app/build.gradle)
+          test -n "$V"
+          echo "surum=$V" >> "$GITHUB_OUTPUT"
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk "out/Kuran-Aliskanligi-$V.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/Kuran-Aliskanligi-$V-deneme.apk"
+          ls -la out | tee -a build.log
+
+      # Her APK'nın imzası apksigner ile doğrulanır ve sertifika keys/parmak-izi.txt ile karşılaştırılır.
+      - name: İmzayı doğrula
+        run: |
+          set -o pipefail
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          BEKLENEN=$(tr -d ' :\n' < keys/parmak-izi.txt | tr 'A-F' 'a-f')
+          for f in out/*.apk; do
+            "$BT/apksigner" verify --verbose --print-certs "$f" > imza.txt
+            cat imza.txt | tee -a build.log
+            grep -q "^Verifies" imza.txt
+            grep -q "certificate SHA-256 digest: $BEKLENEN" imza.txt || { echo "İmza beklenen anahtarla değil: $f" | tee -a build.log; exit 1; }
+            echo "İmza tamam: $f" | tee -a build.log
+          done
+
+      - name: Paketleri sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuran-apk
+          path: out/*.apk
+
+      - name: Hata olursa kaydını bırak
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          touch build.log
+          { echo "Derleme $GITHUB_RUN_NUMBER başarısız oldu. Kaydın son kısmı:"; echo; echo '```'; tail -c 60000 build.log; echo '```'; } > issue.md
+          gh issue create --title "Derleme hatası #$GITHUB_RUN_NUMBER" --body-file issue.md
+
+  dene:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kuran-apk
+          path: out
+
+      - name: Emülatör hızlandırmasını aç
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emülatörde dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash test/emulator.sh
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-ekran
+          path: ekran/
+
+      # Görüntülerin bir kopyası "deneme-ekran" dalına da konur (her seferinde yalnızca son deneme kalır).
+      - name: Ekran görüntülerini deneme-ekran dalına koy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ekran && cd ekran
+          git init -q
+          git checkout -q --orphan deneme-ekran
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Emülatör denemesi #$GITHUB_RUN_NUMBER" || exit 0
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deneme-ekran
+
+      - name: Hata olursa kaydını bırak
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ekran && touch ekran/ozet.txt ekran/cokme.txt
+          { echo "Emülatör denemesi $GITHUB_RUN_NUMBER başarısız oldu."; echo; echo '```'; cat ekran/ozet.txt; echo; tail -c 30000 ekran/cokme.txt; echo '```'; } > issue.md
+          gh issue create --title "Emülatör denemesi hatası #$GITHUB_RUN_NUMBER" --body-file issue.md
+
+  yayinla:
+    needs: [derle, dene]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kuran-apk
+          path: out
+
+      # Son paketin bir kopyası "apk" dalında durur (her seferinde yalnızca son paket kalır).
+      - name: Paketi apk dalına koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.derle.outputs.surum }}
+        run: |
+          mkdir paket && cp "out/Kuran-Aliskanligi-$V.apk" paket/ && cd paket
+          git init -q
+          git checkout -q --orphan apk
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Kur'an Alışkanlığı $V (derleme $GITHUB_RUN_NUMBER)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk
+
+      - name: Sürüm sayfasına koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          V: ${{ needs.derle.outputs.surum }}
+        run: |
+          # Aynı sürüm adıyla yeniden derlendiyse eski sayfa kaldırılır; yeni paketin sürüm kodu daha büyüktür.
+          gh release delete "v$V" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v$V" "out/Kuran-Aliskanligi-$V.apk" --target "$GITHUB_SHA" --title "Kur'an Alışkanlığı $V" \
+            --notes "Telefona kurmak için **Kuran-Aliskanligi-$V.apk** dosyasına dokun, indir ve aç. Yeni sürüm eskisinin üstüne kurulur; planın ve okuma kayıtların silinmez."

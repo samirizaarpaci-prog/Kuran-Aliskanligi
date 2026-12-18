@@ -1,0 +1,13 @@
+.gradle/
+build/
+out/
+local.properties
+*.iml
+.idea/
+captures/
+.DS_Store
+build.log
+issue.md
+imza.txt
+__pycache__/
+ekran/

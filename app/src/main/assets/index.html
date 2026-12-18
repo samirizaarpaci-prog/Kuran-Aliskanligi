@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kur'an Alışkanlığı</title>
+<style>
+/* Düzen: tek sütun; üstte mushaf kapağı gibi yeşil-yaldız kart (bugünkü okuma), altta hatim ve seri; altta 3 sekmelik menü.
+   Renk: koyu mushaf yeşili + yaldız, krem kâğıt zemin. Gündüz (açık) ve Gece (koyu) görünüm. */
+:root{
+  --zemin:#F5F1E8; --yuzey:#FFFFFF; --yuzey2:#EEE9DD; --cizgi:rgba(30,45,38,.10); --cizgi2:rgba(30,45,38,.20);
+  --yazi:#1B2822; --yazi2:#55635B; --yazi3:#8A948D;
+  --vurgu:#1D6A4E; --vurgu-ust:#FFFFFF; --vurgu-zemin:rgba(29,106,78,.09); --vurgu-cizgi:rgba(29,106,78,.36);
+  --altin:#A27A26;
+  --iyi:#1D7A55; --iyi-z:rgba(29,122,85,.12); --tehlike:#B23A2E; --tehlike-z:rgba(178,58,46,.10); --dikkat:#8A5A00; --dikkat-z:rgba(214,150,30,.15);
+  --kapak1:#0E3B2C; --kapak2:#1B5640; --kapak-yazi:#F4ECD6; --kapak-yazi2:rgba(244,236,214,.74); --kapak-cizgi:rgba(227,194,110,.32); --yaldiz:#E3C26E;
+  --golge:0 1px 2px rgba(20,32,26,.05),0 6px 20px rgba(20,32,26,.06); --golge-buyuk:0 -10px 40px rgba(20,32,26,.18);
+  --menu:rgba(250,248,242,.94);
+  color-scheme:light;
+}
+body[data-tema="gece"]{
+  --zemin:#0A120F; --yuzey:#111B17; --yuzey2:#18241F; --cizgi:rgba(255,255,255,.08); --cizgi2:rgba(255,255,255,.17);
+  --yazi:#E6ECE8; --yazi2:#9BA9A1; --yazi3:#6C7A72;
+  --vurgu:#5DBF95; --vurgu-ust:#05140E; --vurgu-zemin:rgba(93,191,149,.12); --vurgu-cizgi:rgba(93,191,149,.42);
+  --altin:#D9B45F;
+  --iyi:#5DBF95; --iyi-z:rgba(93,191,149,.13); --tehlike:#EE7B6F; --tehlike-z:rgba(238,123,111,.12); --dikkat:#F1C45E; --dikkat-z:rgba(241,196,94,.12);
+  --kapak1:#0D2C21; --kapak2:#184634; --kapak-cizgi:rgba(227,194,110,.26);
+  --golge:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25); --golge-buyuk:0 -10px 40px rgba(0,0,0,.55);
+  --menu:rgba(12,20,17,.94);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-size:16px;line-height:1.45;
+  color:var(--yazi);background:var(--zemin);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;transition:background-color .3s,color .3s}
+body.kilitli{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+button:disabled{cursor:default}
+svg{display:block}
+a{color:var(--vurgu)}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px;border-radius:10px}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tema="gunduz">
+
+<style>
+.kabuk{max-width:560px;margin:0 auto;padding:16px 16px 108px}
+.ust{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,var(--kapak1),var(--kapak2));color:var(--yaldiz);display:grid;place-items:center;box-shadow:var(--golge);flex:none}
+.logo svg{width:26px;height:26px}
+.ust h1{font-size:25px;line-height:1.1;font-weight:800}
+.ust p{font-size:13.5px;color:var(--yazi2);margin-top:2px}
+.bolum{margin-top:22px}
+.bolum-bas{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px 10px}
+.bolum-bas h2{font-size:17px;font-weight:750}
+.bolum-bas span{font-size:13px;color:var(--yazi2)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);padding:16px}
+.kart + .kart{margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15.5px;text-align:center;transition:transform .12s,background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:19px;height:19px}
+.btn.birincil{background:var(--vurgu);color:var(--vurgu-ust)}
+.btn.ikincil{background:var(--vurgu-zemin);color:var(--vurgu);box-shadow:inset 0 0 0 1.5px var(--vurgu-cizgi)}
+.btn.hafif{color:var(--yazi2);background:var(--yuzey2)}
+.btn.tehlikeli{color:var(--tehlike);background:var(--tehlike-z)}
+.btn.genis{width:100%}
+.kucuk-btn{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--vurgu);background:var(--vurgu-zemin);box-shadow:inset 0 0 0 1.5px var(--vurgu-cizgi)}
+.kucuk-btn.hafif{color:var(--yazi2);background:var(--yuzey2);box-shadow:none}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dugmeler.dikey{flex-direction:column;gap:8px}
+</style>
+<div class="kabuk">
+  <header class="ust">
+    <div class="logo" aria-hidden="true" id="logo"></div>
+    <div><h1>Kur'an Alışkanlığı</h1><p id="ust-yazi">Her gün biraz daha</p></div>
+  </header>
+
+<style>
+/* Mushaf kapağı: bugünkü okuma */
+.kapak{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 18px;color:var(--kapak-yazi);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23E3C26E' stroke-opacity='.11'%3E%3Crect x='14' y='14' width='16' height='16'/%3E%3Crect x='14' y='14' width='16' height='16' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 100% 0%,rgba(227,194,110,.20),rgba(227,194,110,0) 60%),
+    linear-gradient(160deg,var(--kapak1),var(--kapak2));
+  box-shadow:0 10px 30px rgba(14,59,44,.28)}
+body[data-tema="gece"] .kapak{box-shadow:inset 0 0 0 1px rgba(227,194,110,.12),0 10px 30px rgba(0,0,0,.4)}
+.kapak::before{content:"";position:absolute;inset:7px;border:1px solid var(--kapak-cizgi);border-radius:16px;pointer-events:none}
+.kapak > *{position:relative}
+.kapak-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--kapak-yazi2)}
+.cip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(227,194,110,.16);color:var(--yaldiz);font-weight:700;font-size:12.5px;white-space:nowrap}
+.miktar-etiket{margin-top:14px;font-size:14.5px;color:var(--kapak-yazi2)}
+.miktar{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.miktar b{font-size:clamp(54px,17vw,72px);line-height:1;font-weight:780;letter-spacing:-.02em;color:var(--yaldiz);font-variant-numeric:tabular-nums}
+.miktar span{font-size:20px;font-weight:650}
+.uclar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.uc{display:flex;flex-direction:column;min-width:0}
+.uc .etiket{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--kapak-yazi2)}
+.uc b{font-size:22px;line-height:1.2;font-weight:760;font-variant-numeric:tabular-nums}
+.uc small{font-size:13px;color:var(--kapak-yazi2)}
+.uc:last-child{text-align:right}
+.uc-ok{color:var(--yaldiz);opacity:.85}
+.uc-ok svg{width:22px;height:22px}
+.kapak-not{margin-top:12px;font-size:14px;color:var(--kapak-yazi)}
+.kapak-not.yaldiz{color:var(--yaldiz);font-weight:650}
+.ilerleme{margin-top:14px;height:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.ilerleme i{display:block;height:100%;border-radius:99px;background:var(--yaldiz);transition:width .4s}
+.kapak-alt{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12.5px;color:var(--kapak-yazi2)}
+.kapak-alt span:last-child{text-align:right}
+.tamam-bas{display:flex;align-items:center;gap:14px;margin-top:16px}
+.tamam-ikon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--yaldiz);color:var(--kapak1);flex:none}
+.tamam-ikon svg{width:28px;height:28px;stroke-width:2.6}
+.tamam-bas h2{font-size:22px;font-weight:800;line-height:1.2}
+.tamam-bas p{font-size:14.5px;color:var(--kapak-yazi2)}
+.yarin{margin-top:14px;padding-top:12px;border-top:1px solid var(--kapak-cizgi);display:flex;flex-direction:column;gap:1px}
+.yarin .etiket{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--kapak-yazi2)}
+.yarin b{font-size:21px;color:var(--yaldiz);font-variant-numeric:tabular-nums}
+.yarin small{font-size:13.5px;color:var(--kapak-yazi2)}
+
+.serit{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--yuzey);border:1px solid var(--cizgi);box-shadow:var(--golge)}
+.serit .ikon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--iyi-z);color:var(--iyi)}
+.serit .ikon svg{width:20px;height:20px}
+.serit .metin{flex:1;min-width:0;display:flex;flex-direction:column}
+.serit .metin b{font-size:15px}
+.serit .metin small{font-size:13px;color:var(--yazi2)}
+.serit .alt-dugmeler{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding-left:48px}
+.serit.kapali .ikon{background:var(--yuzey2);color:var(--yazi3)}
+.serit.izin{background:var(--tehlike-z);border-color:transparent;box-shadow:none}
+.serit.izin .ikon{background:var(--tehlike);color:#fff}
+.serit.izin .metin b{color:var(--tehlike)}
+.serit.dikkat{background:var(--dikkat-z);border-color:transparent;box-shadow:none}
+#dun-seridi{margin:0 0 12px}
+.serit.dikkat .ikon{background:transparent;color:var(--dikkat)}
+.serit.dikkat .metin b{color:var(--dikkat)}
+
+.hatim-ust{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hatim-ust b{font-size:28px;font-weight:800;color:var(--altin);font-variant-numeric:tabular-nums}
+.hatim-ust span{font-size:14px;color:var(--yazi2)}
+.kart .ilerleme{background:var(--yuzey2);margin-top:10px;height:8px}
+.kart .ilerleme i{background:var(--altin)}
+.kart-not{margin-top:10px;font-size:14px;color:var(--yazi2)}
+.kart-not b{color:var(--yazi)}
+.seri{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--yazi2)}
+.seri svg{width:19px;height:19px;color:var(--vurgu);flex:none}
+.seri b{color:var(--yazi)}
+.gecmis{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:12px}
+.gecmis div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--yazi3)}
+.gecmis i{width:100%;max-width:18px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cizgi2)}
+.gecmis .tam i{background:var(--vurgu);box-shadow:none}
+.gecmis .kismi i{background:linear-gradient(90deg,var(--vurgu) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--vurgu)}
+.gecmis .bugun span{color:var(--yazi);font-weight:700}
+.gecmis .bugun.bekliyor i{box-shadow:inset 0 0 0 2px var(--altin)}
+.gecmis .bugun.tam i,.gecmis .bugun.kismi i{box-shadow:0 0 0 2px var(--zemin),0 0 0 4px var(--altin)}
+
+.bos{text-align:center;padding:24px 18px 22px}
+.bos-resim{height:132px;border-radius:18px;margin-bottom:16px;display:grid;place-items:center;color:var(--yaldiz);
+  background:radial-gradient(70% 90% at 50% 110%,rgba(227,194,110,.35),rgba(227,194,110,0) 70%),linear-gradient(160deg,var(--kapak1),var(--kapak2))}
+.bos-resim svg{width:86px;height:86px;stroke-width:1.4}
+.bos h2{font-size:20px;font-weight:800}
+.bos p{color:var(--yazi2);margin:8px auto 0;max-width:34ch}
+.bos ul{list-style:none;display:grid;gap:8px;text-align:left;margin:18px auto 18px;max-width:340px}
+.bos li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.bos li svg{width:20px;height:20px;color:var(--vurgu);flex:none;margin-top:1px}
+</style>
+  <section id="sayfa-bugun" class="sayfa" aria-label="Bugün"></section>
+
+<style>
+.ozet{display:grid;gap:10px}
+.ozet div{display:grid;grid-template-columns:92px 1fr auto;align-items:baseline;gap:10px}
+.ozet span{font-size:12.5px;color:var(--yazi2);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.ozet b{font-size:21px;font-weight:780;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ozet small{font-size:13.5px;color:var(--yazi2);text-align:right}
+.ozet .hedef b{color:var(--altin)}
+.olgular{list-style:none;display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--cizgi);font-size:14.5px}
+.olgular li{display:flex;gap:10px}
+.olgular svg{width:18px;height:18px;color:var(--yazi3);flex:none;margin-top:2px}
+.tablo-kutu{overflow-x:auto;margin-top:10px;border-radius:18px;border:1px solid var(--cizgi);background:var(--yuzey);box-shadow:var(--golge)}
+table{width:100%;min-width:300px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;text-align:left;border-bottom:1px solid var(--cizgi);font-size:14px;white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{padding-left:12px}
+th:last-child,td:last-child{padding-right:12px}
+@media (max-width:380px){th,td{font-size:13px;padding-left:5px;padding-right:5px}}
+th{font-size:12.5px;color:var(--yazi2);font-weight:650}
+tr:last-child td{border-bottom:0}
+tr.simdi td{background:var(--vurgu-zemin);font-weight:700}
+tr.simdi td:first-child{box-shadow:inset 3px 0 0 var(--vurgu)}
+tr.gecti td{color:var(--yazi3)}
+tr.ozet-satir td{color:var(--yazi2);font-size:13px;white-space:normal}
+.durum{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border-radius:50%;vertical-align:-3px;font-size:11px;font-weight:800}
+.durum svg{width:12px;height:12px;stroke-width:3}
+.durum.tam{background:var(--iyi);color:#fff}
+.durum.kismi{background:linear-gradient(90deg,var(--iyi) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--iyi)}
+.durum.yok{color:var(--tehlike);box-shadow:inset 0 0 0 1.5px var(--tehlike-z);background:var(--tehlike-z)}
+.rozet{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--iyi-z);color:var(--iyi)}
+td .alt{display:block;font-size:12px;font-weight:600;color:var(--yazi3)}
+.dipnot{font-size:13px;color:var(--yazi2);margin:10px 4px 0}
+.yazi-kart h3{font-size:16.5px;font-weight:750;margin-bottom:6px}
+.yazi-kart p{font-size:15px;color:var(--yazi2);max-width:65ch}
+.yazi-kart p + p{margin-top:8px}
+.yazi-kart ul{margin:8px 0 0 18px;display:grid;gap:6px;font-size:15px;color:var(--yazi2)}
+.yazi-kart li::marker{color:var(--vurgu)}
+.yazi-kart b{color:var(--yazi)}
+.kaynak{font-size:12.5px;color:var(--yazi3)}
+.kaynak a{word-break:break-word}
+</style>
+  <section id="sayfa-plan" class="sayfa" aria-label="Plan" hidden></section>
+
+<style>
+.ayar-kutu{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:18px;box-shadow:var(--golge);overflow:hidden}
+.ayar-sira{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 14px 12px 16px;text-decoration:none;color:inherit}
+.ayar-sira + .ayar-sira{border-top:1px solid var(--cizgi)}
+.ayar-sira .metin{flex:1;min-width:0;display:flex;flex-direction:column}
+.ayar-sira .metin b{font-weight:650;font-size:15.5px}
+.ayar-sira .metin small{font-size:13px;color:var(--yazi2)}
+.ayar-sira > svg{width:18px;height:18px;color:var(--yazi3);flex:none}
+.saat-sec{flex:none;min-height:42px;padding:0 10px;border-radius:12px;border:1px solid var(--cizgi2);background:var(--yuzey2);font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.saat-sec:disabled{opacity:.5}
+.ayar-not{font-size:13px;color:var(--yazi2);margin:8px 6px 0}
+.rozet-acik{font-size:13px;font-weight:700;color:var(--iyi)}
+.anahtar{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;border-radius:999px;background:var(--cizgi2);position:relative;cursor:pointer;transition:background-color .2s}
+.anahtar::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.anahtar:checked{background:var(--vurgu)}
+.anahtar:checked::after{transform:translateX(20px)}
+.tema-secim{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tema-kart{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:16px;background:var(--yuzey);border:1px solid var(--cizgi);box-shadow:var(--golge);font-weight:650;font-size:14px}
+.tema-kart[aria-pressed="true"]{border-color:var(--vurgu);box-shadow:inset 0 0 0 1.5px var(--vurgu)}
+.tema-kart i{display:block;width:100%;height:44px;border-radius:10px}
+.tema-kart .sistem{background:linear-gradient(135deg,#F5F1E8 50%,#0A120F 50%);box-shadow:inset 0 0 0 1px var(--cizgi2)}
+.tema-kart .gunduz{background:#F5F1E8;box-shadow:inset 0 0 0 1px var(--cizgi2)}
+.tema-kart .gece{background:#0A120F;box-shadow:inset 0 0 0 1px var(--cizgi2)}
+</style>
+  <section id="sayfa-ayarlar" class="sayfa" aria-label="Ayarlar" hidden></section>
+</div>
+
+<style>
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--menu);border-top:1px solid var(--cizgi);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.menu-ic{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px 8px}
+.menu button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:14px;font-size:12px;font-weight:650;color:var(--yazi3)}
+.menu button svg{width:24px;height:24px}
+.menu button[aria-current="page"]{color:var(--vurgu)}
+</style>
+<nav class="menu" aria-label="Sekmeler"><div class="menu-ic" id="menu"></div></nav>
+
+<style>
+.katman{position:fixed;inset:0;z-index:40;background:var(--zemin);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:katman .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes katman{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.katman-ic{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.katman-bas{display:flex;align-items:center;gap:8px;padding:4px 0 12px}
+.katman-bas h2{font-size:22px;font-weight:800;flex:1}
+.kapat-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--yazi2);background:var(--yuzey2);flex:none}
+.kapat-btn svg{width:22px;height:22px}
+.katman-not{font-size:14px;color:var(--yazi2);margin:-4px 2px 12px}
+fieldset.kart{border:1px solid var(--cizgi);min-width:0}
+fieldset.kart + fieldset.kart{margin-top:12px}
+legend{float:left;width:100%;font-size:13px;font-weight:700;color:var(--yazi2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+legend + *{clear:left}
+.alan{display:flex;flex-direction:column;gap:6px;min-width:0}
+.alan > span{font-size:14.5px;color:var(--yazi2);font-weight:600}
+.alan input[type="number"],.alan input[type="time"]{width:100%;min-height:50px;padding:0 12px;border-radius:14px;border:1.5px solid var(--cizgi2);background:var(--yuzey2);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.alan input:focus{outline:none;border-color:var(--vurgu)}
+.ipucu{font-size:13px;color:var(--yazi2);margin-top:10px}
+.adimci{display:flex;align-items:center;gap:8px}
+.adimci-btn{width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center;color:var(--vurgu);background:var(--vurgu-zemin);box-shadow:inset 0 0 0 1.5px var(--vurgu-cizgi);-webkit-user-select:none;user-select:none}
+.adimci-btn svg{width:24px;height:24px;stroke-width:2.4}
+.adimci-btn:disabled{opacity:.35}
+.adimci-deger{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px;min-height:52px;padding:0 10px;border-radius:15px;border:1.5px solid var(--cizgi2);background:var(--yuzey2);cursor:text}
+.adimci-deger:focus-within{border-color:var(--vurgu)}
+.adimci-deger input{field-sizing:content;min-width:1.5ch;max-width:6ch;border:0;background:none;text-align:center;font-size:26px;font-weight:780;font-variant-numeric:tabular-nums;padding:7px 0}
+@supports not (field-sizing:content){.adimci-deger input{width:4.5ch}}
+.adimci-deger input:focus{outline:none}
+.adimci-deger span{font-size:15px;color:var(--yazi2);font-weight:650}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.secim-cip{min-height:38px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--yazi2);background:var(--yuzey2);box-shadow:inset 0 0 0 1px var(--cizgi2)}
+.secim-cip small{font-size:12px;font-weight:600;color:var(--yazi3)}
+.secim-cip[aria-pressed="true"]{color:var(--vurgu);background:var(--vurgu-zemin);box-shadow:inset 0 0 0 1.5px var(--vurgu)}
+.sayfa-sira{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.orta-sec{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 4px;font-size:14.5px;font-weight:600;color:var(--yazi2);cursor:pointer}
+.gun-secim{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gun-sec{position:relative;cursor:pointer}
+.gun-sec input{position:absolute;opacity:0;pointer-events:none}
+.gun-kart{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px;border-radius:14px;border:1.5px solid var(--cizgi2);background:var(--yuzey2);transition:border-color .2s,background-color .2s}
+.gun-kart b{font-size:15.5px}
+.gun-kart small{font-size:12.5px;color:var(--yazi2)}
+.gun-sec input:checked + .gun-kart{border-color:var(--vurgu);background:var(--vurgu-zemin)}
+.gun-sec input:focus-visible + .gun-kart{outline:3px solid var(--vurgu);outline-offset:2px}
+.anahtar-sira{display:flex;align-items:center;gap:12px;cursor:pointer}
+.anahtar-sira span{flex:1;display:flex;flex-direction:column}
+.anahtar-sira small{font-size:13px;color:var(--yazi2)}
+#k-saat-alan{margin-top:14px;padding-top:14px;border-top:1px solid var(--cizgi)}
+.onizleme{margin:14px 0;padding:16px;border-radius:18px;background:var(--vurgu-zemin);box-shadow:inset 0 0 0 1px var(--vurgu-cizgi)}
+.onizleme-bas{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.onizleme-bas b{font-size:17px}
+.onizleme-bas span{font-size:13.5px;color:var(--yazi2)}
+.mini{display:grid;gap:6px;margin-top:10px;font-variant-numeric:tabular-nums}
+.mini div{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.mini span{color:var(--yazi2)}
+.mini .nokta{justify-content:center;color:var(--yazi3);line-height:.6}
+.onizleme p{font-size:13.5px;color:var(--yazi2);margin-top:10px}
+.onizleme .hata-yazi{color:var(--tehlike);font-weight:650;margin:0}
+</style>
+<div id="kurulum" class="katman" role="dialog" aria-modal="true" aria-labelledby="kurulum-baslik" hidden></div>
+
+<style>
+.diyalog-zemin{position:fixed;inset:0;z-index:60;background:rgba(6,14,10,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.diyalog{width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:var(--yuzey);border-radius:22px;padding:20px;box-shadow:var(--golge-buyuk);animation:katman .22s cubic-bezier(.2,.8,.2,1)}
+.diyalog h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.diyalog p{color:var(--yazi2);font-size:15px}
+.diyalog p + p{margin-top:6px}
+.diyalog h4{font-size:14px;margin:14px 0 6px;color:var(--yazi2)}
+.diyalog ul{margin-left:18px;display:grid;gap:6px;font-size:15px}
+.diyalog .adimci{margin-top:14px}
+.diyalog-not{min-height:20px;margin-top:10px!important;font-size:13.5px!important}
+.diyalog-butonlar{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.hatim-diyalog{text-align:center}
+.hatim-yildiz{width:64px;height:64px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;color:var(--yaldiz);background:linear-gradient(160deg,var(--kapak1),var(--kapak2))}
+.hatim-yildiz svg{width:34px;height:34px}
+.hatim-diyalog + .diyalog-butonlar{justify-content:center}
+.tost{position:fixed;left:16px;right:16px;bottom:88px;z-index:70;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:16px;background:#14231D;color:#F2F4F0;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:katman .2s ease-out}
+.tost span{flex:1}
+.tost button{flex:none;font-weight:750;color:#E3C26E;padding:6px 8px}
+body[data-tema="gece"] .tost{background:#243A31;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+</style>
+<div id="diyalog-zemin" class="diyalog-zemin" hidden><div id="diyalog" class="diyalog" role="dialog" aria-modal="true"></div></div>
+<div id="tost" class="tost" role="status" aria-live="polite" hidden></div>
+
+<script src="plan.js"></script>
+<script>
+'use strict';
+const U = window.KuranPlan;
+const A = window.KuranAndroid || null;
+const ANAHTAR = 'kuran.durum.v1', YENILIK_ANAHTARI = 'kuran.yenilik';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const GUN_KISA = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
+const bugun = () => U.bugunNo(new Date());
+const sayfaYazi = y => U.sayi(y) + ' sayfa';
+
+window.addEventListener('error', e => console.error('Kuran sayfa hatası: ' + e.message + ' (' + e.lineno + ')'));
+
+/** Telefonun köprüsünü çağırır (sayfa tarayıcıda açıksa sessizce geçer). */
+function kopru(ad, ...a) {
+  try { if (A && typeof A[ad] === 'function') return A[ad](...a); } catch (e) { console.error('köprü ' + ad + ': ' + e); }
+  return undefined;
+}
+
+/* ════════ Simgeler ════════ */
+const yol = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const IKON = {
+  rahle: yol('<path d="M12 5.6C10.3 4.5 7.8 4 4.5 4.2v9.7c3.3-.2 5.8.3 7.5 1.4 1.7-1.1 4.2-1.6 7.5-1.4V4.2C16.2 4 13.7 4.5 12 5.6z"/><path d="M12 5.6v9.7M7.2 16.6l9.6 5M16.8 16.6l-9.6 5"/>'),
+  kitap: yol('<path d="M12 6.5C10.2 5.2 7.5 4.6 4 4.8v12c3.5-.2 6.2.4 8 1.7 1.8-1.3 4.5-1.9 8-1.7v-12c-3.5-.2-6.2.4-8 1.7z"/><path d="M12 6.5v12"/>'),
+  liste: yol('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+  ayar: yol('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+  tik: yol('<path d="M20 6L9 17l-5-5"/>'),
+  ileri: yol('<path d="M9 18l6-6-6-6"/>'),
+  ok: yol('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  arti: yol('<path d="M12 5v14M5 12h14"/>'),
+  eksi: yol('<path d="M5 12h14"/>'),
+  kapat: yol('<path d="M18 6L6 18M6 6l12 12"/>'),
+  uyari: yol('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>'),
+  zil: yol('<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'),
+  zilYok: yol('<path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.9 17.9 0 0 1 18 8M6.26 6.26A5.9 5.9 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.33-5M1 1l22 22"/>'),
+  takvim: yol('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>'),
+  adim: yol('<path d="M3 20h4v-4h4v-4h4V8h4V4"/>'),
+  yildiz: yol('<rect x="5.5" y="5.5" width="13" height="13" rx="1"/><path d="M12 2.8L21.2 12 12 21.2 2.8 12z"/>'),
+  hedef: yol('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+};
+
+/* ════════ Durum ════════ */
+const VARSAYILAN = { surum: 1, plan: null, kayit: {}, hatirlat: { acik: true, saat: '20:00' }, tema: 'sistem' };
+let yeniKurulum = false;
+function yukle() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(ANAHTAR) || 'null'); } catch (e) { d = null; }
+  if (!d || typeof d !== 'object') { yeniKurulum = true; d = {}; }
+  const s = JSON.parse(JSON.stringify(VARSAYILAN));
+  if (d.plan && typeof d.plan === 'object' && !U.denetle(d.plan)) s.plan = d.plan;
+  if (d.kayit && typeof d.kayit === 'object' && !Array.isArray(d.kayit)) s.kayit = d.kayit;
+  if (d.hatirlat && typeof d.hatirlat === 'object') Object.assign(s.hatirlat, d.hatirlat);
+  s.hatirlat.acik = !!s.hatirlat.acik;
+  if (U.dk(s.hatirlat.saat) === null) s.hatirlat.saat = '20:00';
+  if (['sistem', 'gunduz', 'gece'].includes(d.tema)) s.tema = d.tema;
+  return s;
+}
+let durum = yukle();
+
+/** Kaydeder ve telefonun hatırlatmasını günceller. */
+function kaydet() {
+  try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) { /* depo yoksa yalnızca bu açılışta */ }
+  hatirlatmaGonder();
+}
+let sonGiden = '';
+function hatirlatmaGonder(zorla) {
+  const json = JSON.stringify(U.hatirlatma(durum, bugun()));
+  if (!zorla && json === sonGiden) return;
+  sonGiden = json;
+  kopru('hatirlatma', json);
+}
+const hesap = () => (durum.plan ? U.hesapla(durum.plan, durum.kayit, bugun()) : null);
+
+/** Bir günün okumasını yazar (null: kaydı siler). */
+function isaretle(g, deger) {
+  const k = U.gunYazi(g);
+  if (deger === null || deger === undefined) delete durum.kayit[k];
+  else durum.kayit[k] = Math.max(0, Math.min(U.EN_FAZLA, Math.round(deger)));
+  kaydet();
+}
+
+/* ════════ Görünüm ════════ */
+function etkinTema() {
+  if (durum.tema === 'gunduz' || durum.tema === 'gece') return durum.tema;
+  const s = kopru('sistemGece');
+  if (s === true || s === false) return s ? 'gece' : 'gunduz';
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'gece' : 'gunduz';
+}
+function temaUygula() {
+  document.body.dataset.tema = etkinTema();
+  kopru('tema', durum.tema);
+}
+
+/* ════════ Sekmeler ════════ */
+const SEKMELER = [
+  { id: 'bugun', ad: 'Bugün', ikon: 'kitap' },
+  { id: 'plan', ad: 'Plan', ikon: 'liste' },
+  { id: 'ayarlar', ad: 'Ayarlar', ikon: 'ayar' },
+];
+let sekme = 'bugun';
+function menuCiz() {
+  $('#menu').innerHTML = SEKMELER.map(s =>
+    '<button type="button" data-eylem="sekme" data-sekme="' + s.id + '"' + (sekme === s.id ? ' aria-current="page"' : '') + '>' + IKON[s.ikon] + s.ad + '</button>').join('');
+}
+function sekmeAc(s) {
+  if (!SEKMELER.some(x => x.id === s)) s = 'bugun';
+  sekme = s;
+  for (const x of SEKMELER) $('#sayfa-' + x.id).hidden = x.id !== s;
+  menuCiz();
+  ciz();
+  window.scrollTo(0, 0);
+}
+function ciz() {
+  ustCiz();
+  if (sekme === 'bugun') bugunCiz();
+  else if (sekme === 'plan') planCiz();
+  else ayarlarCiz();
+}
+function ustCiz() {
+  $('#logo').innerHTML = IKON.rahle;
+  const H = hesap();
+  let yazi = 'Her gün biraz daha';
+  if (H) yazi = H.hedefte ? 'Her gün ' + sayfaYazi(H.p.hedef) : 'Hedef ' + sayfaYazi(H.p.hedef) + ' · her gün yarım sayfa artar';
+  $('#ust-yazi').textContent = yazi;
+}
+
+/* ════════ Bugün ════════ */
+function bosCiz() {
+  return '<div class="kart bos"><div class="bos-resim" aria-hidden="true">' + IKON.rahle + '</div>' +
+    '<h2>Her gün biraz daha</h2>' +
+    '<p>Bir oturuşta okuyabildiğin miktarla başla. Okuduğun her günün ertesi günü yarım sayfa artar; hedefine varınca orada durur.</p>' +
+    '<ul><li>' + IKON.adim + '<span>Küçük adımlarla, zorlanmadan büyüyen bir alışkanlık.</span></li>' +
+    '<li>' + IKON.kitap + '<span>Diyanet mushafının 604 sayfası üzerinden sırayla; nereden başlayıp nerede bitireceğin hazır.</span></li>' +
+    '<li>' + IKON.zil + '<span>Her gün aynı saatte, okuyacağın sayfaları söyleyen hatırlatma.</span></li></ul>' +
+    '<button class="btn birincil" type="button" data-eylem="kurulum">' + IKON.rahle + 'Planını kur</button></div>';
+}
+
+/** Başla / Bitir kutuları. */
+function uclarHtml(a, m) {
+  const p = U.parcalar(a, m);
+  const bas = U.uclar(p[0][0], p[0][1]).bas;
+  const bit = U.uclar(p[p.length - 1][0], p[p.length - 1][1]).son;
+  return '<div class="uclar"><div class="uc"><span class="etiket">Başla</span><b>' + bas.sayfa + '. sayfa</b><small>' + (bas.orta ? 'ortasından' : 'başından') + '</small></div>' +
+    '<span class="uc-ok">' + IKON.ok + '</span>' +
+    '<div class="uc"><span class="etiket">Bitir</span><b>' + bit.sayfa + '. sayfa</b><small>' + (bit.orta ? 'ortasına kadar' : 'sonuna kadar') + '</small></div></div>';
+}
+const kapakUst = (b, cip) => '<div class="kapak-ust"><span>' + U.tarihUzun(b) + '</span><span class="cip">' + esc(cip) + '</span></div>';
+
+/** Okunacak parçanın altındaki not: cüz ya da hatim. */
+function parcaNotu(a, m) {
+  if (U.hatimBitirir(a, m)) return '<p class="kapak-not yaldiz">604. sayfadan sonra 1. sayfaya geç. Bu okumayla hatim tamamlanıyor.</p>';
+  const c1 = U.cuz(U.yer(a).sayfa), c2 = U.cuz(U.yer(a + m - 1).sayfa);
+  return '<p class="kapak-not">' + (c1 === c2 ? c1 + '. cüz' : c1 + '. cüzden ' + c2 + '. cüze') + '</p>';
+}
+
+function hedefIlerleme(H, b, miktar) {
+  const oran = Math.min(1, miktar / H.p.hedef);
+  let sol, sag;
+  if (H.hedefte) { sol = 'Hedefe ulaştın'; sag = 'Her gün ' + sayfaYazi(H.p.hedef); }
+  else {
+    const kalan = U.hedefGunu(H) - b;
+    sol = 'Hedef ' + sayfaYazi(H.p.hedef);
+    sag = kalan <= 0 ? 'Hedef bugün' : kalan === 1 ? 'Yarın hedefte' : 'Hedefe ' + kalan + ' gün';
+  }
+  return '<div class="ilerleme" role="progressbar" aria-label="Hedefe göre bugünkü miktar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(oran * 100) + '"><i style="width:' + (oran * 100).toFixed(1) + '%"></i></div>' +
+    '<div class="kapak-alt"><span>' + esc(sol) + '</span><span>' + esc(sag) + '</span></div>';
+}
+
+function okumaCiz(H, b) {
+  const g = H.bugun, s = H.siradaki, kismi = g.durum === 'kismi';
+  let html = '<div class="kapak" id="kapak">' + kapakUst(b, H.hedefte ? 'Hedefte' : 'Gün ' + g.no) +
+    '<p class="miktar-etiket">' + (kismi ? 'Bugün ' + U.sayi(g.okunan) + ' / ' + U.sayi(g.miktar) + ' sayfa okudun. Kalan:' : 'Bugünkü okuman') + '</p>' +
+    '<div class="miktar"><b>' + U.sayi(s.miktar) + '</b><span>sayfa</span></div>' +
+    uclarHtml(s.konum, s.miktar) + parcaNotu(s.konum, s.miktar) + hedefIlerleme(H, b, g.miktar) + '</div>';
+  html += '<div class="dugmeler dikey"><button class="btn birincil genis" type="button" data-eylem="okudum">' + IKON.tik + (kismi ? 'Kalanı da okudum' : 'Okudum') + '</button>' +
+    '<button class="btn hafif genis" type="button" data-eylem="miktar">' + (kismi ? 'Okuduğum miktarı değiştir' : 'Başka miktar okudum') + '</button></div>';
+  return html;
+}
+
+function tamamCiz(H, b) {
+  const g = H.bugun, y = H.yarin;
+  let html = '<div class="kapak tamam" id="kapak">' + kapakUst(b, 'Tamamlandı') +
+    '<div class="tamam-bas"><span class="tamam-ikon">' + IKON.tik + '</span><div><h2>Bugünkü okuma tamam</h2><p>' + sayfaYazi(g.okunan) +
+    (g.okunan > g.miktar ? ' okudun (hedefin ' + sayfaYazi(g.miktar) + ')' : ' okudun') + '</p></div></div>' +
+    '<p class="kapak-not">' + esc(U.aralikYazi(g.konum, g.okunan)) + '</p>' +
+    (H.bugunHatim ? '<p class="kapak-not yaldiz">Hatim tamamlandı. Allah kabul etsin.</p>' : '') +
+    '<div class="yarin"><span class="etiket">Yarın</span><b>' + sayfaYazi(y.miktar) + '</b><small>' + esc(U.aralikYazi(y.konum, y.miktar)) + '</small></div></div>';
+  html += '<div class="dugmeler"><button class="btn hafif" type="button" data-eylem="miktar">Miktarı değiştir</button>' +
+    '<button class="btn hafif" type="button" data-eylem="geri-al">Geri al</button></div>';
+  return html;
+}
+
+function baslamadiCiz(H, b) {
+  const s = H.siradaki;
+  let html = '<div class="kapak" id="kapak">' + kapakUst(b, s.gun === b + 1 ? 'Yarın başlıyor' : U.tarih(s.gun) + ' başlıyor') +
+    '<p class="miktar-etiket">İlk okuman</p>' +
+    '<div class="miktar"><b>' + U.sayi(s.miktar) + '</b><span>sayfa</span></div>' +
+    uclarHtml(s.konum, s.miktar) + parcaNotu(s.konum, s.miktar) +
+    '<p class="kapak-not">Planın ' + U.tarihEk(s.gun, 'de') + ' başlıyor.</p></div>';
+  if (!U.isaretli(durum.kayit, b)) html += '<div class="dugmeler"><button class="btn ikincil genis" type="button" data-eylem="bugun-basla">Bugün başla</button></div>';
+  return html;
+}
+
+function dunSeridi(H, b) {
+  if (!H.basladi || H.bugun.isaretli) return '';
+  const d = H.gecmis[H.gecmis.length - 1];
+  if (!d || d.gun !== b - 1 || d.isaretli) return '';
+  return '<div class="serit dikkat" id="dun-seridi"><span class="ikon">' + IKON.takvim + '</span><span class="metin"><b>Dünkü okuma işaretlenmedi</b>' +
+    '<small>Okuduysan işaretle. Okumadıysan miktar artmaz, kaldığın yerden devam edersin.</small></span>' +
+    '<span class="alt-dugmeler"><button class="kucuk-btn" type="button" data-eylem="dun-okudum">Dün okudum (' + sayfaYazi(d.miktar) + ')</button>' +
+    '<button class="kucuk-btn hafif" type="button" data-eylem="dun-okumadim">Okumadım</button></span></div>';
+}
+
+/** Sıradaki hatırlatmanın zamanı: telefondan, yoksa sayfanın hesabından. */
+function sonrakiHatirlatma() {
+  const t = kopru('sonrakiHatirlatma');
+  if (typeof t === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(t)) return { gun: U.gunNo(t.slice(0, 10)), saat: t.slice(11) };
+  const h = U.hatirlatma(durum, bugun());
+  if (!h.acik) return null;
+  const b = bugun(), simdi = new Date();
+  let g = Math.max(U.gunNo(h.ilkGun), b);
+  if (g === b && simdi.getHours() * 60 + simdi.getMinutes() >= U.dk(h.saat)) g++;
+  return { gun: g, saat: h.saat };
+}
+
+function hatirlatmaSeridi() {
+  if (!durum.hatirlat.acik) {
+    return '<div class="serit kapali"><span class="ikon">' + IKON.zilYok + '</span><span class="metin"><b>Hatırlatma kapalı</b>' +
+      '<small>İstersen her gün aynı saatte hatırlatayım.</small></span><button class="kucuk-btn" type="button" data-eylem="hatirlat-ac">Aç</button></div>';
+  }
+  if (kopru('bildirimIzni') === 'kapali') {
+    return '<div class="serit izin"><span class="ikon">' + IKON.uyari + '</span><span class="metin"><b>Hatırlatma gelmez</b>' +
+      '<small>Bildirim izni kapalı. Hatırlatma için izin ver.</small></span><button class="kucuk-btn" type="button" data-eylem="izin-iste">İzin ver</button></div>';
+  }
+  const s = sonrakiHatirlatma();
+  const alt = s ? 'Sıradaki: ' + U.gunAdi(s.gun, bugun()) + ' ' + s.saat : 'Her gün ' + durum.hatirlat.saat;
+  return '<div class="serit"><span class="ikon">' + IKON.zil + '</span><span class="metin"><b>Hatırlatma her gün ' + esc(durum.hatirlat.saat) + '</b>' +
+    '<small>' + esc(alt) + '</small></span><button class="kucuk-btn hafif" type="button" data-eylem="sekme" data-sekme="ayarlar">Ayarla</button></div>';
+}
+
+/** Hatim yüzdesi: %10'un altında bir ondalıkla ("0,2"), üstünde tam sayı. */
+function yuzdeYazi(oran) {
+  const y = oran * 100;
+  if (y <= 0) return '0';
+  if (y < 10) return Math.max(0.1, Math.floor(y * 10) / 10).toFixed(1).replace('.', ',');
+  return String(Math.floor(y));
+}
+function hatimCiz(H, b) {
+  const oran = H.hatimdeki / U.TOPLAM;
+  const yerim = U.yer(H.konum);
+  const hg = U.hatimGunu(H);
+  let not = '';
+  if (hg !== null) {
+    if (hg === b) not = 'Bugünkü okumayla hatim tamamlanıyor.';
+    else if (hg === b + 1) not = 'Her gün okursan hatim <b>yarın</b> tamamlanır.';
+    else not = 'Her gün okursan hatim <b>' + U.tarihEk(hg, 'de') + '</b> tamamlanır.';
+  }
+  return '<section class="bolum"><div class="bolum-bas"><h2>Hatim</h2><span>' + (H.hatim ? 'Tamamlanan hatim: ' + H.hatim : 'İlk hatim') + '</span></div>' +
+    '<div class="kart" id="hatim-kart"><div class="hatim-ust"><b>%' + yuzdeYazi(oran) + '</b><span>' + U.sayi(H.hatimdeki) + ' / 604 sayfa · ' + U.cuz(yerim.sayfa) + '. cüz</span></div>' +
+    '<div class="ilerleme" role="progressbar" aria-label="Hatim ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.floor(oran * 100) + '"><i style="width:' + (oran * 100).toFixed(1) + '%"></i></div>' +
+    (not ? '<p class="kart-not">' + not + '</p>' : '') + '</div></section>';
+}
+
+function seriCiz(H, b) {
+  const n = U.seri(durum.kayit, b);
+  const gunler = U.sonGunler(H, durum.kayit, b, 14);
+  const toplam = U.toplamOkunan(durum.kayit);
+  const noktalar = gunler.map(g => '<div class="' + g.durum + (g.gun === b ? ' bugun' : '') + '" title="' + U.tarih(g.gun) + '"><i></i><span>' + GUN_KISA[U.tarihParca(g.gun).hg] + '</span></div>').join('');
+  return '<section class="bolum"><div class="bolum-bas"><h2>Okuma serisi</h2><span>Toplam ' + sayfaYazi(toplam) + '</span></div><div class="kart" id="seri-kart">' +
+    '<div class="seri">' + IKON.takvim + '<span>' + (n ? 'Arka arkaya <b>' + n + ' gün</b> okudun.' : 'Bugün oku, seri başlasın.') + '</span></div>' +
+    '<div class="gecmis" aria-label="Son 14 gün">' + noktalar + '</div></div></section>';
+}
+
+function bugunCiz() {
+  const kutu = $('#sayfa-bugun');
+  const H = hesap();
+  if (!H) { kutu.innerHTML = bosCiz(); return; }
+  const b = bugun();
+  // Dün işaretlenmediyse önce o sorulur: dünkü okuma bugünkü miktarı ve yeri değiştirir.
+  let html = dunSeridi(H, b);
+  if (!H.basladi) html += baslamadiCiz(H, b);
+  else if (H.bugun.durum === 'tam') html += tamamCiz(H, b);
+  else html += okumaCiz(H, b);
+  html += hatirlatmaSeridi() + hatimCiz(H, b) + seriCiz(H, b);
+  kutu.innerHTML = html;
+}
+
+/* ════════ Plan ════════ */
+function planCiz() {
+  const kutu = $('#sayfa-plan');
+  const H = hesap();
+  if (!H) { kutu.innerHTML = bosCiz(); return; }
+  const b = bugun(), p = H.p;
+  const hg = U.hedefGunu(H);
+  const simdiki = H.basladi ? H.bugun.miktar : p.bas;
+  let html = '<div class="kart"><div class="ozet">' +
+    '<div><span>Başlangıç</span><b>' + sayfaYazi(p.bas) + '</b><small>' + U.tarihKisa(H.ilk) + '</small></div>' +
+    '<div><span>' + (H.basladi ? 'Bugün' : 'İlk gün') + '</span><b>' + sayfaYazi(simdiki) + '</b><small>' + (H.basladi ? H.bugun.no + '. gün' : '') + '</small></div>' +
+    '<div class="hedef"><span>Hedef</span><b>' + sayfaYazi(p.hedef) + '</b><small>' + (H.hedefte ? 'ulaştın' : U.tarihKisa(hg)) + '</small></div></div>' +
+    '<ul class="olgular"><li>' + IKON.adim + '<span>Okuduğun her günün ertesi günü miktar yarım sayfa artar. Okumadığın ya da eksik okuduğun günün ertesinde artmaz.</span></li>' +
+    '<li>' + IKON.hedef + '<span>' + (H.hedefte ? 'Hedefe ulaştın: her gün ' + sayfaYazi(p.hedef) + '.' : 'Her gün okursan ' + U.tarihEk(hg, 'de') + ' (' + (hg - H.ilk + 1) + '. gün) hedefe varırsın.') + '</span></li>' +
+    '<li>' + IKON.yildiz + '<span>Günde ' + sayfaYazi(p.hedef) + 'yla bir hatim yaklaşık ' + U.hatimSuresi(p.hedef) + ' günde biter.</span></li>' +
+    '<li>' + IKON.kitap + '<span>Sıradaki okuma ' + esc(U.aralikYazi(H.siradaki.konum, H.siradaki.miktar)) + '.</span></li></ul>' +
+    '<div class="dugmeler"><button class="btn ikincil" type="button" data-eylem="kurulum">Planı değiştir</button></div></div>';
+
+  // Tablo: son 14 gün, bugün ve hedefe kadar her gün okunursa
+  const satir = (sinif, gunHtml, g, miktar, aralik) => '<tr class="' + sinif + '"><td>' + gunHtml + '</td><td>' + U.tarihKisa(g) + '</td><td>' + U.sayi(miktar) + '</td><td>' + aralik + '</td></tr>';
+  const durumIkon = { tam: '<span class="durum tam" title="Okundu">' + IKON.tik + '</span>', kismi: '<span class="durum kismi" title="Eksik okundu"></span>', yok: '<span class="durum yok" title="Okunmadı">–</span>' };
+  let govde = '';
+  const gizli = Math.max(0, H.gecmis.length - 14);
+  if (gizli) {
+    const okunan = H.gecmis.slice(0, gizli).filter(g => g.okunan > 0).length;
+    govde += '<tr class="ozet-satir"><td colspan="4">Önceki ' + gizli + ' günün ' + okunan + ' gününde okudun.</td></tr>';
+  }
+  for (const g of H.gecmis.slice(gizli)) {
+    const ar = g.okunan ? U.aralikKisa(g.konum, g.okunan) : '–';
+    govde += satir('gecti', g.no + durumIkon[g.durum], g.gun, g.miktar, ar + (g.durum === 'kismi' ? '<span class="alt">' + U.sayi(g.okunan) + ' sayfa okundu</span>' : ''));
+  }
+  if (H.basladi) {
+    const g = H.bugun;
+    const ar = g.durum === 'tam' ? U.aralikKisa(g.konum, g.okunan) : U.aralikKisa(g.konum, g.miktar);
+    const not = g.durum === 'kismi' ? '<span class="alt">' + U.sayi(g.okunan) + ' sayfa okundu</span>' : '';
+    govde += satir('simdi', g.no + (g.durum === 'yok' ? '' : durumIkon[g.durum]), g.gun, g.miktar, ar + not);
+  }
+  const ileri = U.ileri(H, 200).filter(r => r.gun > b);
+  const sonGun = Math.max(hg, b + 7);
+  for (const r of ileri) {
+    if (r.gun > sonGun) break;
+    const hedefSatiri = r.gun === hg && !H.hedefte;
+    govde += satir('', r.no + (hedefSatiri ? ' <span class="rozet">Hedef</span>' : ''), r.gun, r.miktar, U.aralikKisa(r.konum, r.miktar));
+  }
+  govde += '<tr class="ozet-satir"><td colspan="4">Sonrası: her gün ' + sayfaYazi(p.hedef) + '.</td></tr>';
+  html += '<div class="tablo-kutu"><table id="plan-tablo"><thead><tr><th>Gün</th><th>Tarih</th><th>Sayfa</th><th>Okunacak yer</th></tr></thead><tbody>' + govde + '</tbody></table></div>' +
+    '<p class="dipnot">½: sayfanın ortası. Gelecek günler, her gün okursan böyle gider; okumadığın gün miktar artmaz, plan bir gün kayar.</p>';
+
+  html += '<section class="bolum"><div class="kart yazi-kart"><h3>Nasıl çalışır?</h3><ul>' +
+    '<li>Bir oturuşta rahatça okuyabildiğin miktarla başlarsın.</li>' +
+    '<li>Okumanı tamamladığın her günün ertesi günü miktar <b>yarım sayfa</b> artar; hedefe varınca orada durur.</li>' +
+    '<li>Okumadığın ya da eksik okuduğun gün olursa miktar artmaz; kaldığın yerden aynı miktarla devam edersin.</li>' +
+    '<li>Okuma, Diyanet mushafının 604 sayfası üzerinden sırayla ilerler. 604. sayfadan sonra 1. sayfaya dönülür ve bir hatim sayılır.</li>' +
+    '<li>Günde en fazla <b>86 sayfa</b> okunabilir.</li></ul></div>' +
+    '<div class="kart yazi-kart"><h3>Alışkanlık nasıl oturur?</h3>' +
+    '<p>Her gün aynı ortamda yapılan yeni bir davranışı izleyen bir çalışmada, davranışın kendiliğinden yapılır hâle gelmesi ortalama 66 gün sürdü; bu süre kişiden kişiye 18 ile 254 gün arasında değişti. Arada bir günü kaçırmak alışkanlığın oluşmasını belirgin biçimde bozmadı.</p>' +
+    '<p>Bu yüzden acele etme: her gün aynı vakitte, az da olsa oku. Bir gün kaçarsa ertesi gün aynı miktarla devam et.</p>' +
+    '<p class="kaynak">Lally P, van Jaarsveld CHM, Potts HWW, Wardle J. How are habits formed: Modelling habit formation in the real world. Eur J Soc Psychol. 2010;40(6):998–1009. <a href="https://doi.org/10.1002/ejsp.674">doi.org/10.1002/ejsp.674</a></p></div></section>';
+  kutu.innerHTML = html;
+}
+
+/* ════════ Ayarlar ════════ */
+function ayarlarCiz() {
+  const izin = kopru('bildirimIzni'), surum = kopru('surum');
+  const H = hesap();
+  const acik = durum.hatirlat.acik;
+  let izinSira = '';
+  if (izin === 'kapali' || izin === 'acik') {
+    izinSira = '<div class="ayar-sira"><span class="metin"><b>Bildirim izni</b><small>' + (izin === 'acik' ? 'Açık. Hatırlatma gelir.' : 'Kapalı. Hatırlatma gelmez.') + '</small></span>' +
+      (izin === 'acik' ? '<span class="rozet-acik">Açık</span>' : '<button class="kucuk-btn" type="button" data-eylem="izin-iste">İzin ver</button>') + '</div>';
+  }
+  let html =
+    '<section class="bolum" style="margin-top:4px"><div class="bolum-bas"><h2>Hatırlatma</h2></div><div class="ayar-kutu">' +
+      '<label class="ayar-sira"><span class="metin"><b>Her gün hatırlat</b><small>Okuyacağın sayfaları söyler. O günkü okumanı bitirdiysen gelmez.</small></span><input type="checkbox" class="anahtar" data-ayar="hatirlat.acik"' + (acik ? ' checked' : '') + '></label>' +
+      '<label class="ayar-sira"><span class="metin"><b>Saat</b><small>Her gün bu saatte</small></span><input type="time" class="saat-sec" data-ayar="hatirlat.saat" value="' + esc(durum.hatirlat.saat) + '"' + (acik ? '' : ' disabled') + '></label>' +
+      izinSira +
+      '<button class="ayar-sira" type="button" data-eylem="hatirlatma-dene"><span class="metin"><b>Hatırlatmayı dene</b><small>5 saniye sonra bir deneme bildirimi gelir.</small></span>' + IKON.ileri + '</button>' +
+    '</div>' + (A ? '' : '<p class="ayar-not">Bildirimler yalnızca telefondaki uygulamada gelir.</p>') + '</section>' +
+    '<section class="bolum"><div class="bolum-bas"><h2>Görünüm</h2></div><div class="tema-secim">' +
+      [['sistem', 'Telefona göre'], ['gunduz', 'Gündüz'], ['gece', 'Gece']].map(([id, ad]) =>
+        '<button class="tema-kart" type="button" data-eylem="tema" data-tema="' + id + '" aria-pressed="' + (durum.tema === id) + '"><i class="' + id + '"></i>' + ad + '</button>').join('') +
+    '</div></section>' +
+    '<section class="bolum"><div class="bolum-bas"><h2>Plan</h2></div><div class="ayar-kutu">' +
+      '<button class="ayar-sira" type="button" data-eylem="kurulum"><span class="metin"><b>' + (H ? 'Planı değiştir' : 'Planını kur') + '</b><small>' + (H ? 'Günlük miktarı, hedefi ya da sayfayı değiştir' : 'Başlangıç miktarını ve hedefini gir') + '</small></span>' + IKON.ileri + '</button>' +
+      (H ? '<button class="ayar-sira" type="button" data-eylem="plan-sil"><span class="metin"><b style="color:var(--tehlike)">Planı sil</b><small>Plan ve bütün okuma kayıtların silinir</small></span>' + IKON.ileri + '</button>' : '') +
+    '</div></section>' +
+    '<section class="bolum"><div class="bolum-bas"><h2>Hakkında</h2></div><div class="ayar-kutu">' +
+      '<div class="ayar-sira"><span class="metin"><b>Kur\'an Alışkanlığı' + (surum ? ' ' + esc(surum) : '') + '</b><small>SRA Atölye · Sayfalar Diyanet mushafına göredir (604 sayfa). Kayıtların yalnızca bu telefonda tutulur; uygulama internet kullanmaz.</small></span>' +
+        '<button class="kucuk-btn hafif" type="button" data-eylem="yenilikler">Yenilikler</button></div>' +
+    '</div></section>';
+  $('#sayfa-ayarlar').innerHTML = html;
+}
+
+/* ════════ Yarım sayfalık sayı kutusu (− 1,5 sayfa +) ════════ */
+function adimciHtml(id, deger, min) {
+  return '<div class="adimci" data-min="' + min + '" data-max="' + U.EN_FAZLA + '">' +
+    '<button type="button" class="adimci-btn" data-adim="-1" aria-label="Yarım sayfa azalt">' + IKON.eksi + '</button>' +
+    '<label class="adimci-deger"><input id="' + id + '" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="' + U.sayi(deger) + '"><span>sayfa</span></label>' +
+    '<button type="button" class="adimci-btn" data-adim="1" aria-label="Yarım sayfa artır">' + IKON.arti + '</button></div>';
+}
+/** Kutudaki değer (yarım sayfa, sınırlar içinde); bozuksa null. */
+function adimciOku(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const k = el.closest('.adimci');
+  const v = U.sayiOku(el.value);
+  if (v === null) return null;
+  return Math.max(+k.dataset.min, Math.min(+k.dataset.max, v));
+}
+function adimciDugmeleri(k) {
+  const v = U.sayiOku(k.querySelector('input').value);
+  k.querySelector('[data-adim="-1"]').disabled = v !== null && v <= +k.dataset.min;
+  k.querySelector('[data-adim="1"]').disabled = v !== null && v >= +k.dataset.max;
+}
+function adimciYaz(id, v) {
+  const el = document.getElementById(id);
+  el.value = U.sayi(v);
+  adimciDugmeleri(el.closest('.adimci'));
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function adimciAdim(btn) {
+  if (btn.disabled) return false;
+  const k = btn.closest('.adimci'), el = k.querySelector('input');
+  let v = U.sayiOku(el.value);
+  if (v === null) v = Math.max(1, +k.dataset.min);
+  const yeni = Math.max(+k.dataset.min, Math.min(+k.dataset.max, v + +btn.dataset.adim));
+  if (yeni === v && U.sayiOku(el.value) !== null) return false;
+  adimciYaz(el.id, yeni);
+  return true;
+}
+let tekrar = null;
+function tekrarDur() {
+  if (!tekrar) return;
+  clearTimeout(tekrar.t);
+  clearInterval(tekrar.i);
+  tekrar = null;
+}
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.adimci-btn');
+  if (!b || b.disabled) return;
+  e.preventDefault();
+  tekrarDur();
+  adimciAdim(b);
+  const t = { t: 0, i: 0 };
+  t.t = setTimeout(() => { t.i = setInterval(() => { if (!adimciAdim(b)) tekrarDur(); }, 70); }, 420);
+  tekrar = t;
+});
+['pointerup', 'pointercancel'].forEach(ad => document.addEventListener(ad, tekrarDur));
+window.addEventListener('blur', tekrarDur);
+
+/* ════════ Kurulum ════════ */
+const HEDEF_CIPLERI = [[10, ''], [20, ''], [40, '1 cüz'], [80, '2 cüz'], [172, 'en çok']];
+
+function kurulumAc() {
+  const H = hesap(), b = bugun();
+  let on, gunNotu = '';
+  if (H) {
+    const p = durum.plan;
+    const bas = !H.basladi ? p.bas : H.bugun.durum === 'tam' ? H.yarin.miktar : H.bugun.miktar;
+    const yerim = U.yer(H.konum);
+    on = { bas, hedef: p.hedef, sayfa: yerim.sayfa, orta: yerim.orta, gun: !H.basladi && H.ilk > b ? 'yarin' : 'bugun' };
+    if (U.isaretli(durum.kayit, b)) { on.gun = 'yarin'; gunNotu = 'Bugünkü okumanı işaretlediğin için yeni plan yarın başlar.'; }
+  } else {
+    on = { bas: 2, hedef: 40, sayfa: 1, orta: false, gun: 'bugun' };
+  }
+  const h = durum.hatirlat;
+  const gunAlani = gunNotu
+    ? '<p class="ipucu" style="margin-top:0">' + esc(gunNotu) + '</p>'
+    : '<div class="gun-secim">' + [['bugun', 'Bugün', U.tarih(b)], ['yarin', 'Yarın', U.tarih(b + 1)]].map(([id, ad, alt]) =>
+        '<label class="gun-sec"><input type="radio" name="k-gun" value="' + id + '"' + (on.gun === id ? ' checked' : '') + '><span class="gun-kart"><b>' + ad + '</b><small>' + alt + '</small></span></label>').join('') + '</div>';
+  $('#kurulum').innerHTML =
+    '<div class="katman-ic"><div class="katman-bas"><h2 id="kurulum-baslik">' + (H ? 'Planı değiştir' : 'Okuma planını kur') + '</h2>' +
+    '<button class="kapat-btn" type="button" data-eylem="kurulum-kapat" aria-label="Kapat">' + IKON.kapat + '</button></div>' +
+    '<p class="katman-not">' + (H ? 'Okuma kayıtların ve hatimlerin korunur.' : 'Bir oturuşta rahatça okuyabildiğin miktarla başla. Okuduğun her günün ertesi günü yarım sayfa artar; hedefine varınca orada durur.') + '</p>' +
+    '<form id="kurulum-form" novalidate>' +
+      '<fieldset class="kart"><legend>' + (H ? 'Günlük miktar' : 'Başlangıç') + '</legend><div class="alan">' +
+        '<span id="k-bas-etiket">' + (H ? 'Yeni plan kaç sayfayla başlasın?' : 'Bir oturuşta kaç sayfa okuyorsun?') + '</span>' + adimciHtml('k-bas', on.bas, 1) + '</div></fieldset>' +
+      '<fieldset class="kart"><legend>Hedef</legend><div class="alan"><span>Günde kaç sayfaya ulaşmak istiyorsun?</span>' + adimciHtml('k-hedef', on.hedef, 1) + '</div>' +
+        '<div class="cipler">' + HEDEF_CIPLERI.map(([v, alt]) => '<button type="button" class="secim-cip" data-hedef-cip="' + v + '" aria-pressed="false">' + U.sayi(v) + (alt ? ' <small>' + alt + '</small>' : '') + '</button>').join('') + '</div>' +
+        '<p class="ipucu">Günde en fazla 86 sayfa okunabilir.</p></fieldset>' +
+      '<fieldset class="kart"><legend>Mushaf</legend><div class="sayfa-sira">' +
+        '<label class="alan"><span>Hangi sayfadan başlıyorsun?</span><input type="number" id="k-sayfa" inputmode="numeric" min="1" max="604" step="1" value="' + on.sayfa + '"></label>' +
+        '<label class="orta-sec"><input type="checkbox" class="anahtar" id="k-orta"' + (on.orta ? ' checked' : '') + '>Ortasından</label></div>' +
+        '<p class="ipucu">Diyanet mushafı, 604 sayfa. Baştan başlıyorsan 1 yaz.</p></fieldset>' +
+      '<fieldset class="kart"><legend>Ne zaman başlıyorsun?</legend>' + gunAlani + '</fieldset>' +
+      '<fieldset class="kart"><legend>Hatırlatma</legend>' +
+        '<label class="anahtar-sira"><span><b>Her gün hatırlat</b><small>Okuyacağın sayfaları bildirimle söyler.</small></span><input type="checkbox" class="anahtar" id="k-hatirlat"' + (h.acik ? ' checked' : '') + '></label>' +
+        '<label class="alan" id="k-saat-alan"><span>Saat</span><input type="time" id="k-saat" value="' + esc(h.saat) + '"></label></fieldset>' +
+      '<div class="onizleme" id="k-onizleme" aria-live="polite"></div>' +
+      '<button type="submit" class="btn birincil genis" id="k-kaydet">' + (H ? 'Planı kaydet' : 'Başla') + '</button>' +
+    '</form></div>';
+  $('#kurulum').hidden = false;
+  $('#kurulum').scrollTop = 0;
+  document.body.classList.add('kilitli');
+  for (const k of document.querySelectorAll('#kurulum .adimci')) adimciDugmeleri(k);
+  onizle();
+}
+function kurulumKapat() {
+  if ($('#kurulum').hidden) return;
+  $('#kurulum').hidden = true;
+  $('#kurulum').innerHTML = '';
+  if ($('#diyalog-zemin').hidden) document.body.classList.remove('kilitli');
+}
+
+function formOku() {
+  const b = bugun();
+  const sayfa = Number($('#k-sayfa').value);
+  const konum = Number.isInteger(sayfa) && sayfa >= 1 && sayfa <= U.SAYFA ? U.konumOf(sayfa, $('#k-orta').checked) : -1;
+  const secili = document.querySelector('input[name="k-gun"]:checked');
+  const gunTur = secili ? secili.value : 'yarin';
+  return {
+    bas: adimciOku('k-bas'), hedef: adimciOku('k-hedef'), konum,
+    gun: U.gunYazi(gunTur === 'yarin' ? b + 1 : b),
+    hatirlat: $('#k-hatirlat').checked, saat: $('#k-saat').value,
+  };
+}
+
+function onizle() {
+  const kutu = $('#k-onizleme');
+  if (!kutu) return;
+  const f = formOku();
+  $('#k-saat-alan').hidden = !f.hatirlat;
+  for (const c of document.querySelectorAll('[data-hedef-cip]')) c.setAttribute('aria-pressed', String(+c.dataset.hedefCip === f.hedef));
+  const p = { bas: f.bas, hedef: f.hedef, konum: f.konum, gun: f.gun, hatimOnce: 0, artis: U.ARTIS };
+  const hata = U.denetle(p);
+  if (hata) { kutu.innerHTML = '<p class="hata-yazi">' + esc(hata) + '</p>'; return; }
+  const H = U.hesapla(p, {}, bugun());
+  const satirlar = U.ileri(H, 200);
+  const hg = U.hedefGunu(H);
+  const gunSayisi = hg - H.ilk + 1;
+  const etiket = s => s.no + '. gün · ' + U.tarihKisa(s.gun);
+  const mini = s => s ? '<div><span>' + etiket(s) + (s.no === gunSayisi && p.bas !== p.hedef ? ' · hedef' : '') + '</span><b>' + sayfaYazi(s.miktar) + '</b></div>' : '<div class="nokta">⋯</div>';
+  let html;
+  if (p.bas === p.hedef) {
+    html = '<div class="onizleme-bas"><b>Her gün ' + sayfaYazi(p.hedef) + '</b><span>' + U.tarihEk(H.ilk, 'den') + ' itibaren</span></div>' +
+      '<p>Miktar artmaz; her gün aynı miktarı okursun.</p>';
+  } else {
+    const goster = gunSayisi <= 4 ? satirlar.slice(0, gunSayisi) : [satirlar[0], satirlar[1], null, satirlar[gunSayisi - 1]];
+    html = '<div class="onizleme-bas"><b>' + gunSayisi + '. günde ' + sayfaYazi(p.hedef) + '</b><span>' + U.tarih(hg) + '</span></div>' +
+      '<div class="mini">' + goster.map(mini).join('') + '</div>';
+  }
+  html += '<p>İlk gün ' + esc(U.aralikYazi(p.konum, p.bas)) + ' okursun.</p>';
+  const hatimGun = U.hatimGunu(H);
+  html += '<p>Günde ' + sayfaYazi(p.hedef) + 'yla bir hatim yaklaşık ' + U.hatimSuresi(p.hedef) + ' günde biter.' +
+    (hatimGun !== null ? (p.konum === 0 ? ' Her gün okursan ilk hatmin ' : ' Her gün okursan mushafın sonuna ') + (p.konum === 0 ? U.tarihEk(hatimGun, 'de') + ' tamamlanır.' : U.tarihEk(hatimGun, 'de') + ' varırsın.') : '') + '</p>';
+  kutu.innerHTML = html;
+}
+
+function kurulumKaydet() {
+  const f = formOku();
+  const H0 = hesap();
+  const p = { bas: f.bas, hedef: f.hedef, konum: f.konum, gun: f.gun, hatimOnce: H0 ? H0.hatim : 0, artis: U.ARTIS };
+  const hata = U.denetle(p);
+  if (hata) {
+    onizle();
+    $('#k-onizleme').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
+  const ilk = !durum.plan;
+  durum.plan = p;
+  durum.hatirlat = { acik: f.hatirlat, saat: U.dk(f.saat) === null ? durum.hatirlat.saat : U.ss(U.dk(f.saat)) };
+  kaydet();
+  kurulumKapat();
+  sekmeAc('bugun');
+  const H = hesap(), s = H.siradaki;
+  tost((ilk ? 'Plan kuruldu. ' : 'Plan güncellendi. ') +
+    (H.basladi ? 'Bugün ' + sayfaYazi(s.miktar) + ' oku.' : 'Yarın ' + sayfaYazi(s.miktar) + ' ile başlıyorsun.'));
+  izinGerekirseIste();
+}
+
+function izinGerekirseIste() {
+  if (durum.plan && durum.hatirlat.acik && kopru('bildirimIzni') === 'kapali') kopru('bildirimIzniIste');
+}
+
+/* ════════ Okuma işaretleri ════════ */
+function okumaSonrasi(eski) {
+  const b = bugun();
+  ciz();
+  const H = hesap();
+  if (!H || !H.basladi) return;
+  const geri = { ad: 'Geri al', f: () => { isaretle(b, eski); ciz(); } };
+  if (H.bugun.durum === 'tam') {
+    if (H.bugunHatim) hatimDiyalogu(H);
+    else tost('Bugünkü okuma tamam. Yarın ' + sayfaYazi(H.yarin.miktar) + '.', geri);
+  } else if (H.bugun.durum === 'kismi') {
+    tost('Bugün ' + sayfaYazi(H.bugun.okunan) + ' okudun. Kalan ' + sayfaYazi(H.bugun.miktar - H.bugun.okunan) + '.', geri);
+  } else tost('Bugünkü işaret kaldırıldı.');
+}
+
+function hatimDiyalogu(H) {
+  diyalogAc('<div class="hatim-diyalog"><span class="hatim-yildiz">' + IKON.yildiz + '</span><h3>Hatim tamamlandı</h3>' +
+    '<p>Allah kabul etsin. Tamamlanan hatim: <b>' + H.hatim + '</b>.</p>' +
+    '<p>Yarın ' + esc(U.aralikYazi(H.yarin.konum, H.yarin.miktar)) + ' okuyacaksın.</p></div>' +
+    '<div class="diyalog-butonlar"><button class="btn birincil" type="button" data-eylem="diyalog-kapat">Tamam</button></div>');
+}
+
+function miktarDiyalogu() {
+  const H = hesap();
+  if (!H || !H.basladi) return;
+  const g = H.bugun;
+  diyalogAc('<h3>Bugün kaç sayfa okudun?</h3><p>Bugünkü hedefin ' + sayfaYazi(g.miktar) + '. Bugün okuduğun toplam miktarı yaz.</p>' +
+    adimciHtml('d-miktar', g.isaretli ? g.okunan : g.miktar, 0) +
+    '<p class="diyalog-not" id="d-not"></p>' +
+    '<div class="diyalog-butonlar"><button class="btn hafif" type="button" data-eylem="diyalog-kapat">Vazgeç</button>' +
+    '<button class="btn birincil" type="button" data-eylem="miktar-kaydet">Kaydet</button></div>');
+  adimciDugmeleri($('#diyalog .adimci'));
+  miktarNotu();
+}
+function miktarNotu() {
+  const el = $('#d-not');
+  if (!el) return;
+  const H = hesap(), v = adimciOku('d-miktar');
+  if (v === null) { el.textContent = 'Yarım sayfa adımlarıyla yaz (ör. 1,5).'; return; }
+  const m = H.bugun.miktar;
+  if (v === 0) el.textContent = 'Bugün okumadın: işaret kaldırılır.';
+  else if (v >= m) el.textContent = 'Bugünkü okuma tamam sayılır. Yarın ' + sayfaYazi(Math.min(H.p.hedef, m + U.ARTIS)) + '.';
+  else el.textContent = 'Hedefin altında: kalan ' + sayfaYazi(m - v) + '. Bugün tamamlamazsan yarın da ' + sayfaYazi(m) + ' okursun.';
+}
+
+/* ════════ Diyalog ve bildirim ════════ */
+function diyalogAc(html) {
+  $('#diyalog').innerHTML = html;
+  $('#diyalog-zemin').hidden = false;
+  document.body.classList.add('kilitli');
+  const b = $('#diyalog .diyalog-butonlar .birincil');
+  if (b) b.focus({ preventScroll: true });
+}
+function diyalogKapat() {
+  if ($('#diyalog-zemin').hidden) return;
+  $('#diyalog-zemin').hidden = true;
+  $('#diyalog').innerHTML = '';
+  if ($('#kurulum').hidden) document.body.classList.remove('kilitli');
+}
+let tostZaman = 0, tostEylem = null;
+function tost(yazi, eylem) {
+  const t = $('#tost');
+  tostEylem = eylem ? eylem.f : null;
+  t.innerHTML = '<span>' + esc(yazi) + '</span>' + (eylem ? '<button type="button" data-eylem="tost-eylem">' + esc(eylem.ad) + '</button>' : '');
+  t.hidden = false;
+  clearTimeout(tostZaman);
+  tostZaman = setTimeout(() => { t.hidden = true; tostEylem = null; }, eylem ? 6000 : 3800);
+}
+
+/* ════════ Yenilikler ════════
+   Güncellemeden sonra bir kez gösterilir (yeni kurulumda gösterilmez); Ayarlar → Hakkında → Yenilikler ile yeniden açılır.
+   Yeni sürümde listenin başına bir kayıt eklenir; sürüm app/build.gradle'daki surumAdi ile aynı olmalıdır. */
+const YENILIKLER = [
+  { v: '1.0.0', items: [
+    'İlk sürüm: bir oturuşta okuduğun miktarı ve hedefini yaz; okuduğun her günün ertesi günü miktar yarım sayfa artsın.',
+    '<b>Nereden nereye:</b> Diyanet mushafının 604 sayfası üzerinden her gün okuyacağın yer hazır (ör. 12. sayfanın ortasından 15. sayfanın sonuna kadar).',
+    'Okumadığın ya da eksik okuduğun gün miktar artmaz; kaldığın yerden devam edersin. Günde en fazla 86 sayfa.',
+    '<b>Hatim:</b> ilerleme, tahmini bitiş günü ve tamamlanan hatimler. <b>Seri:</b> arka arkaya okuduğun günler.',
+    '<b>Hatırlatma:</b> her gün seçtiğin saatte, okuyacağın sayfaları söyler; o gün okuduysan gelmez.',
+  ] },
+];
+function surumBuyuk(a, b) {
+  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; }
+  return false;
+}
+function yenilikDiyalogu(liste, hepsi) {
+  diyalogAc('<h3>' + (hepsi ? 'Yenilikler' : 'Kur\'an Alışkanlığı güncellendi') + '</h3>' +
+    liste.map(n => '<h4>Sürüm ' + n.v + '</h4><ul>' + n.items.map(x => '<li>' + x + '</li>').join('') + '</ul>').join('') +
+    '<div class="diyalog-butonlar"><button class="btn birincil" type="button" data-eylem="diyalog-kapat">Tamam</button></div>');
+}
+function yenilikleriGoster() {
+  const son = YENILIKLER[0].v;
+  let gorulen = null;
+  try { gorulen = localStorage.getItem(YENILIK_ANAHTARI); } catch (e) { gorulen = null; }
+  if (gorulen === null) gorulen = yeniKurulum ? son : '0';
+  try { localStorage.setItem(YENILIK_ANAHTARI, son); } catch (e) { /* */ }
+  const liste = YENILIKLER.filter(n => surumBuyuk(n.v, gorulen));
+  if (liste.length) yenilikDiyalogu(liste, false);
+}
+
+/* ════════ Olaylar ════════ */
+document.addEventListener('click', e => {
+  const adimBtn = e.target.closest('.adimci-btn');
+  if (adimBtn) { if (e.detail === 0) adimciAdim(adimBtn); return; } // dokunuş "pointerdown"da işlenir; burada yalnızca klavye
+  const cip = e.target.closest('[data-hedef-cip]');
+  if (cip) { adimciYaz('k-hedef', +cip.dataset.hedefCip); return; }
+  const el = e.target.closest('[data-eylem]');
+  if (!el) {
+    if (e.target === $('#diyalog-zemin')) diyalogKapat();
+    return;
+  }
+  const ey = el.dataset.eylem;
+  const b = bugun();
+  switch (ey) {
+    case 'sekme': kurulumKapat(); sekmeAc(el.dataset.sekme); break;
+    case 'kurulum': kurulumAc(); break;
+    case 'kurulum-kapat': kurulumKapat(); ciz(); break;
+    case 'okudum': {
+      const H = hesap();
+      if (!H || !H.basladi) break;
+      const eski = H.bugun.isaretli ? durum.kayit[U.gunYazi(b)] : null;
+      isaretle(b, H.bugun.miktar);
+      okumaSonrasi(eski);
+      break;
+    }
+    case 'miktar': miktarDiyalogu(); break;
+    case 'miktar-kaydet': {
+      const v = adimciOku('d-miktar');
+      if (v === null) { miktarNotu(); break; }
+      const H = hesap();
+      const eski = H && H.bugun && H.bugun.isaretli ? durum.kayit[U.gunYazi(b)] : null;
+      diyalogKapat();
+      isaretle(b, v === 0 ? null : v);
+      okumaSonrasi(eski);
+      break;
+    }
+    case 'geri-al': {
+      const eski = durum.kayit[U.gunYazi(b)];
+      isaretle(b, null);
+      ciz();
+      tost('Bugünkü okuma işareti kaldırıldı.', { ad: 'Geri al', f: () => { isaretle(b, eski); ciz(); } });
+      break;
+    }
+    case 'dun-okudum': {
+      const H = hesap();
+      const d = H && H.gecmis[H.gecmis.length - 1];
+      if (!d || d.gun !== b - 1) break;
+      isaretle(b - 1, d.miktar);
+      ciz();
+      const H2 = hesap();
+      tost('Dünkü okuma işaretlendi. Bugün ' + sayfaYazi(H2.bugun.miktar) + '.', { ad: 'Geri al', f: () => { isaretle(b - 1, null); ciz(); } });
+      break;
+    }
+    case 'dun-okumadim':
+      isaretle(b - 1, 0);
+      ciz();
+      tost('Tamam. Bugün dünkü miktarla devam ediyorsun.', { ad: 'Geri al', f: () => { isaretle(b - 1, null); ciz(); } });
+      break;
+    case 'bugun-basla':
+      if (!durum.plan || U.isaretli(durum.kayit, b)) break;
+      durum.plan.gun = U.gunYazi(b);
+      kaydet();
+      ciz();
+      tost('Plan bugün başladı.');
+      break;
+    case 'hatirlat-ac':
+      durum.hatirlat.acik = true;
+      kaydet();
+      izinGerekirseIste();
+      ciz();
+      tost('Hatırlatma açıldı: her gün ' + durum.hatirlat.saat + '.');
+      break;
+    case 'izin-iste': kopru('bildirimIzniIste'); break;
+    case 'hatirlatma-dene':
+      if (!A) { tost('Deneme bildirimi yalnızca telefonda gelir.'); break; }
+      if (kopru('bildirimIzni') === 'kapali') { tost('Önce bildirim izni ver.'); kopru('bildirimIzniIste'); break; }
+      kopru('hatirlatmayiDene');
+      tost('5 saniye sonra bir deneme bildirimi gelecek.');
+      break;
+    case 'tema': durum.tema = el.dataset.tema; kaydet(); temaUygula(); ciz(); break;
+    case 'plan-sil':
+      diyalogAc('<h3>Plan silinsin mi?</h3><p>Planın ve bütün okuma kayıtların silinir, hatırlatma durur. Bu geri alınamaz.</p>' +
+        '<div class="diyalog-butonlar"><button class="btn hafif" type="button" data-eylem="diyalog-kapat">Vazgeç</button>' +
+        '<button class="btn tehlikeli" type="button" data-eylem="plan-sil-onay">Planı sil</button></div>');
+      break;
+    case 'plan-sil-onay':
+      durum.plan = null;
+      durum.kayit = {};
+      kaydet();
+      diyalogKapat();
+      sekmeAc('bugun');
+      tost('Plan silindi.');
+      break;
+    case 'yenilikler': yenilikDiyalogu(YENILIKLER, true); break;
+    case 'diyalog-kapat': diyalogKapat(); break;
+    case 'tost-eylem': { const f = tostEylem; $('#tost').hidden = true; tostEylem = null; if (f) f(); break; }
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.closest && el.closest('.adimci')) {
+    // Yazılan sayı en yakın yarım sayfaya yuvarlanır ve sınırlar içine alınır.
+    const v = adimciOku(el.id);
+    if (v !== null) el.value = U.sayi(v);
+    adimciDugmeleri(el.closest('.adimci'));
+    if (el.id === 'd-miktar') miktarNotu(); else onizle();
+    return;
+  }
+  if (el.dataset.ayar) {
+    const [a, k] = el.dataset.ayar.split('.');
+    if (el.type === 'checkbox') durum[a][k] = el.checked;
+    else if (el.type === 'time') { if (U.dk(el.value) === null) { el.value = durum[a][k]; return; } durum[a][k] = U.ss(U.dk(el.value)); }
+    kaydet();
+    if (el.type === 'checkbox' && el.checked) izinGerekirseIste();
+    ayarlarCiz();
+    return;
+  }
+  if (el.closest && el.closest('#kurulum-form')) onizle();
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.closest && el.closest('.adimci')) adimciDugmeleri(el.closest('.adimci'));
+  if (el.id === 'd-miktar') { miktarNotu(); return; }
+  if (el.closest && el.closest('#kurulum-form')) onizle();
+});
+document.addEventListener('submit', e => {
+  if (e.target.id === 'kurulum-form') { e.preventDefault(); kurulumKaydet(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') window.kuranGeri();
+  if (e.key === 'Enter' && e.target.closest && e.target.closest('.adimci') && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); }
+});
+
+/* ════════ Telefondan gelenler ════════ */
+let sonGun = bugun();
+/** Uygulama öne gelince (gün değişmiş olabilir). */
+window.kuranOnPlan = function () {
+  sonGun = bugun();
+  temaUygula();
+  hatirlatmaGonder(true);
+  if ($('#kurulum').hidden) ciz();
+};
+window.kuranIzin = function (verildi) {
+  ciz();
+  if (verildi) hatirlatmaGonder(true);
+};
+window.kuranSistemTema = function () { temaUygula(); };
+/** Geri tuşu: açık pencereyi kapatır, değilse Bugün'e döner. Yapacak bir şey yoksa false (uygulama arka plana geçer). */
+window.kuranGeri = function () {
+  if (!$('#diyalog-zemin').hidden) { diyalogKapat(); return true; }
+  if (!$('#kurulum').hidden) { kurulumKapat(); ciz(); return true; }
+  if (sekme !== 'bugun') { sekmeAc('bugun'); return true; }
+  return false;
+};
+/** Yalnızca deneme paketinde telefondan çağrılır (emülatör denemesi). */
+window.kuranDeneme = function (k) {
+  if (k === 'ornek') {
+    const b = bugun();
+    durum.plan = { bas: 3, hedef: 40, konum: 0, gun: U.gunYazi(b - 9), hatimOnce: 0, artis: U.ARTIS };
+    durum.kayit = {};
+    for (let d = b - 9; d < b; d++) {
+      const m = U.hesapla(durum.plan, durum.kayit, d).bugun.miktar;
+      if (d === b - 5) continue;              // okunmadı
+      durum.kayit[U.gunYazi(d)] = d === b - 3 ? m - 2 : m;   // eksik okundu
+    }
+    durum.hatirlat = { acik: true, saat: '20:00' };
+    kaydet(); kurulumKapat(); diyalogKapat(); sekmeAc('bugun');
+  } else if (k.indexOf('sekme:') === 0) { kurulumKapat(); diyalogKapat(); sekmeAc(k.slice(6)); }
+  else if (k === 'kurulum') { diyalogKapat(); kurulumAc(); }
+  else if (k === 'okudum') { const H = hesap(); if (H && H.basladi) { isaretle(bugun(), H.bugun.miktar); ciz(); } }
+  else if (k === 'gece' || k === 'gunduz' || k === 'sistem') { durum.tema = k; kaydet(); temaUygula(); ciz(); }
+};
+
+/* ════════ Başlangıç ════════ */
+temaUygula();
+sekmeAc('bugun');
+hatirlatmaGonder(true);
+if (!durum.plan) kurulumAc();
+yenilikleriGoster();
+setInterval(() => {
+  const g = bugun();
+  if (g === sonGun || document.hidden) return;
+  sonGun = g;
+  hatirlatmaGonder(true);
+  if ($('#kurulum').hidden && $('#diyalog-zemin').hidden) ciz();
+}, 30000);
+</script>
+</body>
+</html>
